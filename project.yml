@@ -13,6 +13,8 @@ targets:
           - Info.plist
     resources:
       - path: ReaxiStore/index.html
+      - path: ReaxiStore/apps.json
+      - path: ReaxiStore/apps_data.js
       - path: ReaxiStore/Assets.xcassets
     settings:
       base:

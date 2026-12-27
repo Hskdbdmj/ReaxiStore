@@ -193,6 +193,7 @@ h1 small{font-size:14px;color:var(--mu);font-weight:500}
 <input type="file" id="fj" accept=".json,application/json" hidden>
 <input type="file" id="fipa" accept=".ipa,application/octet-stream,application/x-ios-app" hidden>
 
+<script src="apps_data.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),
 I={
@@ -417,7 +418,11 @@ $('#fipa').onchange=async e=>{
 let _pollTimer=null;
 async function signAndInstall(opts){
  if(!localStorage.rx_t){
-  $('#shc').innerHTML=`<h3>اربط جهازك للتوقيع والتثبيت</h3><p>حتى نوقّع التطبيق بشهادتك ونثبّته مباشرة على آيفونك، اربط جهازك أولاً برمز الربط.</p><button class="go" id="go-acc-now">الذهاب للحساب</button>${opts.url?`<a class="go sec-btn" href="${esc(opts.url)}">تنزيل الملف بدون توقيع</a>`:''}`;
+  if(opts.url){
+   $('#shc').innerHTML=`<h3>${esc(opts.name||'تنزيل التطبيق')}</h3><p>يمكنك تنزيل ملف <b>.IPA</b> مباشرة وتثبيته عبر Sideloadly / ESign / Feather، أو ربط جهازك بالسيرفر للتوقيع والتثبيت التلقائي.</p><a class="go" href="${esc(opts.url)}">${I.dl} تنزيل ملف IPA مباشر</a><button class="go sec-btn" id="go-acc-now">ربط السيرفر للتوقيع التلقائي</button>`;
+   $('#sh').classList.add('on');return;
+  }
+  $('#shc').innerHTML=`<h3>اربط جهازك للتوقيع والتثبيت</h3><p>اربط جهازك من صفحة الحساب أولاً حتى نوقّع التطبيق بشهادتك.</p><button class="go" id="go-acc-now">الذهاب للحساب</button>`;
   $('#sh').classList.add('on');return;
  }
  clearInterval(_pollTimer);
@@ -494,10 +499,16 @@ async function openSource(name,sid,surl){
  SRCF=name;CAT='الكل';AQ='';if($('#aq'))$('#aq').value='';
  if(!name){RS={sid:'',surl:'',name:'',offset:0,hasMore:false,total:0,busy:false,apps:[],q:''};refreshApps();show('apps');return}
  show('apps');
- if(sid){RS={sid,surl:surl||'',name,offset:0,hasMore:true,total:0,busy:false,apps:[],q:''};await loadRemoteSlice(true);return}
+ const localCnt=APPS.filter(a=>a.src===name).length;
+ if(localCnt>0&&!API&&location.protocol==='file:'){RS={sid:'',surl:'',name:'',offset:0,hasMore:false,total:0,busy:false,apps:[],q:''};refreshApps();return}
+ if(sid&&(API||location.protocol.startsWith('http'))){RS={sid,surl:surl||'',name,offset:0,hasMore:true,total:0,busy:false,apps:[],q:''};await loadRemoteSlice(true);return}
  RS={sid:'',surl:'',name:'',offset:0,hasMore:false,total:0,busy:false,apps:[],q:''};
+ if(localCnt>0){refreshApps();return}
  const al=$('#alist');if(al)al.innerHTML='<p class="sec" style="text-align:center;margin-top:40px">جاري تحميل تطبيقات '+esc(name)+'…</p>';
- try{const r=await fetch(API+'/api/source?url='+encodeURIComponent(surl)+'&limit=120');const j=r.ok?await r.json():null;
+ try{
+  let j=null;
+  if(API||location.protocol.startsWith('http')){try{const r=await fetch(API+'/api/source?url='+encodeURIComponent(surl)+'&limit=150');if(r.ok)j=await r.json()}catch(_){}}
+  if((!j||!j.apps||!j.apps.length)&&surl){const r2=await fetch(surl);if(r2.ok){const d2=await r2.json();const arr=d2.apps||(Array.isArray(d2)?d2:[]);j={ok:true,apps:arr.map(x=>({source:name,...x}))}}}
   if(j&&j.apps&&j.apps.length){LOADED_SRCS.add(name);appendApps(j.apps);refreshApps();const sl=$('#slist');if(sl)sl.innerHTML=srcRows()}
   else if(al)al.innerHTML='<p class="sec" style="text-align:center;margin-top:40px">تعذر تحميل تطبيقات المصدر</p>'}
  catch(e){if(al)al.innerHTML='<p class="sec" style="text-align:center;margin-top:40px">تعذر الاتصال بالمصدر</p>'}
@@ -573,18 +584,32 @@ document.addEventListener('input',e=>{
 });
 
 /* Boot immediately so screen is never blank black */
-setApps(DEMO);
+setApps((window.BUNDLED_APPS&&window.BUNDLED_APPS.length)?window.BUNDLED_APPS:DEMO);
 loadMe();
 (async()=>{
  let l=null;
  if(localStorage.rx_src==='user'){try{l=await idb('get','apps')}catch(_){}}
- if(!(l&&l.length)){for(const f of ['apps.json','app.json']){try{const r=await fetch((API?API+'/':'')+f,{cache:'default'});if(r.ok){l=await r.json();break}}catch(_){}}}
+ if(!(l&&l.length)){
+  for(const f of ['apps.json','./apps.json',(API?API+'/apps.json':'')].filter(Boolean)){
+   try{const r=await fetch(f,{cache:'default'});if(r.ok){l=await r.json();break}}catch(_){}
+  }
+ }
+ if(!(l&&l.length)){
+  // Fallback: fetch live directly from verified repos (works offline from server inside IPA!)
+  try{
+   const direct=['https://source.ryuksign.com','https://altstore.fouadraheb.com','https://raw.githubusercontent.com/dvntm0/AltStore/refs/heads/main/repo.json','https://community-apps.sidestore.io/sidecommunity.json'];
+   const res=await Promise.allSettled(direct.map(u=>fetch(u).then(r=>r.json())));
+   l=[];res.forEach(x=>{if(x.status==='fulfilled'&&x.value&&Array.isArray(x.value.apps)){const sn=x.value.name||'';x.value.apps.forEach(a=>l.push({source:sn,...a}))}});
+  }catch(_){}
+ }
  if(l&&!Array.isArray(l))l=l.apps||l.data||Object.values(l);
  if(l&&l.length)setApps(l);
- try{
-  const sr=await fetch(API+'/api/sources');
-  if(sr.ok){const sj=await sr.json();if(sj.ok&&Array.isArray(sj.sources)){mergeSources(sj.sources);const sl=$('#slist');if(sl)sl.innerHTML=srcRows()}}
- }catch(_){}
+ if(API||location.protocol.startsWith('http')){
+  try{
+   const sr=await fetch(API+'/api/sources');
+   if(sr.ok){const sj=await sr.json();if(sj.ok&&Array.isArray(sj.sources)){mergeSources(sj.sources);const sl=$('#slist');if(sl)sl.innerHTML=srcRows()}}
+  }catch(_){}
+ }
 })();
 (function(){const it=$('#intro');if(!it)return;if(sessionStorage.rx_intro){it.remove();return}sessionStorage.rx_intro=1;setTimeout(()=>{it.classList.add('out');setTimeout(()=>it.remove(),380)},550)})();
 </script></body></html>
