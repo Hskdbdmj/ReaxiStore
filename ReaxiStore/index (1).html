@@ -1,0 +1,1917 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<title>ReaxiStore</title>
+<style>
+:root{
+  --bg:#000000;
+  --surface:#131315;
+  --surface2:#1b1b1f;
+  --surface3:#252529;
+  --accent:#e84c24;
+  --accent2:#ff6a3d;
+  --accent-soft:rgba(232,76,36,.16);
+  --green:#24c867;
+  --gold:#f0cf70;
+  --danger:#ff453a;
+  --text:#ffffff;
+  --muted:#8e8e93;
+  --line:rgba(255,255,255,.08);
+  --line-soft:rgba(255,255,255,.055);
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{
+  height:100dvh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,"SF Arabic","SF Pro Display","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  overflow:hidden;
+  overscroll-behavior:none;
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+  touch-action:manipulation;
+}
+input,textarea{-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;transition:transform .14s cubic-bezier(.22,1,.36,1),opacity .14s ease,background .18s ease}
+button:active{transform:scale(.95);opacity:.88}
+svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+::-webkit-scrollbar{display:none}
+
+/* Floating Header (matches screenshots: Reaxi avatar on left, bell w/ white dot on right) */
+.top-bar{
+  position:fixed;top:0;inset-inline:0;z-index:15;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:linear-gradient(180deg,rgba(0,0,0,.92) 55%,rgba(0,0,0,0));
+  pointer-events:none;
+}
+.top-bar>*{pointer-events:auto}
+.top-bar .avatar-btn{
+  width:42px;height:42px;border-radius:50%;overflow:hidden;
+  background:#e84c24;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.5);
+}
+.top-bar .avatar-btn img{width:100%;height:100%;object-fit:cover;display:block}
+.top-title{
+  font-size:17px;font-weight:700;letter-spacing:-.2px;
+  opacity:0;transform:translateY(4px);
+  transition:opacity .22s ease,transform .22s ease;
+}
+.top-title.show{opacity:1;transform:none}
+.bell-btn{
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:23px;color:#fff;position:relative;
+}
+.bell-btn .dot-badge{
+  position:absolute;top:7px;inset-inline-start:6px;
+  width:10px;height:10px;border-radius:50%;background:#ffffff;
+  box-shadow:0 0 0 2px rgba(0,0,0,.6);
+}
+.bell-btn.hide,.avatar-btn.hide{opacity:0;pointer-events:none}
+
+/* Main Views */
+.view{
+  position:fixed;inset:0;overflow-y:auto;overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:calc(60px + env(safe-area-inset-top)) 16px calc(116px + env(safe-area-inset-bottom));
+  opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:opacity .26s ease,transform .3s cubic-bezier(.22,1,.36,1);
+  will-change:transform,opacity;
+}
+.view.on{opacity:1;pointer-events:auto;transform:none}
+.page-h1{
+  font-size:34px;font-weight:800;letter-spacing:-.6px;
+  margin:4px 2px 14px;display:flex;align-items:center;justify-content:space-between;
+}
+
+/* Home Hero Carousel (Screenshot 001428: real artwork background, title & Fully Unlocked) */
+.hero-row{
+  display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  margin:0 -16px 22px;padding:0 16px;
+}
+.hero-card{
+  flex:0 0 92%;scroll-snap-align:center;
+  border-radius:26px;overflow:hidden;position:relative;
+  aspect-ratio:16/10.5;background:linear-gradient(145deg,#5a1212,#140d0e);
+  border:1px solid rgba(255,255,255,.10);cursor:pointer;
+}
+.hero-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:saturate(1.1) brightness(.88);
+}
+.hero-grad{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.05) 12%,rgba(42,14,16,.72) 64%,rgba(18,12,13,.96) 100%);
+}
+.hero-info{
+  position:absolute;inset-inline:18px;bottom:16px;
+  display:flex;flex-direction:column;gap:4px;text-align:start;
+}
+.hero-info b{font-size:21px;font-weight:800;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hero-info span{font-size:13.5px;color:rgba(255,255,255,.82)}
+
+/* Explore Featured Gold Card (Screenshot 001440) */
+.feat-card{
+  border-radius:26px;padding:18px 18px 20px;margin-bottom:22px;
+  background:linear-gradient(180deg,#4a1b1f 0%,#141416 62%,#0f0f11 100%);
+  border:1px solid rgba(255,255,255,.09);
+  display:flex;flex-direction:column;gap:20px;
+}
+.feat-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gold-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border-radius:99px;
+  background:linear-gradient(135deg,#fbf0c2 0%,#e9cf83 45%,#c79f49 100%);
+  color:#1f1606;font-weight:800;font-size:15px;
+  box-shadow:0 8px 22px rgba(212,169,72,.30),inset 0 1px 0 rgba(255,255,255,.65);
+}
+.gold-badge svg{width:16px;height:16px;stroke:none;fill:#2b1f08}
+.feat-ico{
+  width:80px;height:80px;border-radius:20px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);flex:none;background:#1d1d21;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;
+  box-shadow:0 10px 24px rgba(0,0,0,.45);
+}
+.feat-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.feat-bot{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.feat-bot .meta{flex:1;min-width:0;text-align:start}
+.feat-bot b{display:block;font-size:23px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px;direction:ltr;text-align:right}
+.feat-bot small{display:block;color:var(--muted);font-size:13.5px;margin-top:4px;direction:ltr;text-align:start}
+
+/* Section Headers */
+.sec-head{
+  display:flex;align-items:center;justify-content:flex-start;gap:8px;
+  margin:20px 2px 13px;width:calc(100% - 4px);
+}
+.sec-head b{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.sec-head .chev{color:#b0b0b6;font-size:22px;font-weight:600;line-height:1;margin-top:2px}
+.sec-divider{border-top:1px solid rgba(255,255,255,.07);margin:14px 0 4px}
+
+/* Horizontal App Shelf (Screenshots 001428 & 001440) */
+.h-shelf{
+  display:flex;gap:13px;overflow-x:auto;margin:0 -16px 8px;padding:0 16px 6px;
+}
+.app-tile{
+  flex:0 0 88px;display:flex;flex-direction:column;gap:7px;cursor:pointer;position:relative;
+}
+.tile-ico{
+  width:88px;height:88px;border-radius:22px;overflow:hidden;
+  background:var(--surface2);border:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;font-weight:800;position:relative;
+}
+.tile-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.verified-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;flex:none;color:#1d9bf0;
+}
+.verified-badge svg{width:100%;height:100%;stroke:none;fill:currentColor}
+.tile-wrap{position:relative;width:88px;height:88px}
+.tile-verified{
+  position:absolute;bottom:-2px;inset-inline-end:-2px;
+  width:23px;height:23px;display:flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.85));
+}
+.tile-verified svg{width:100%;height:100%;stroke:none;fill:#1d9bf0}
+.app-tile b{
+  font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;
+}
+.app-tile small{
+  font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;direction:ltr;margin-top:-3px;
+}
+
+/* Categories 2-Column Pill Grid (Screenshot 001428) */
+.cat-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;
+}
+.cat-pill{
+  height:54px;border-radius:19px;padding:0 14px;
+  background:#0a0a0c;border:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;gap:10px;
+  font-size:14px;font-weight:600;text-align:start;min-width:0;
+}
+.cat-pill:active{background:var(--surface2)}
+.cat-pill .ci{display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none}
+.cat-pill .ci svg{width:22px;height:22px;stroke:none;fill:currentColor}
+.cat-pill .cname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+
+/* Vertical App Row List (Screenshot 001431: icon RIGHT, info middle, orange تنزيل pill LEFT) */
+.app-row{
+  display:flex;align-items:center;gap:12px;padding:10px 2px;position:relative;
+}
+.row-ico{
+  width:62px;height:62px;border-radius:16px;overflow:hidden;flex:none;
+  background:var(--surface2);border:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;position:relative;
+}
+.row-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.row-info{flex:1;min-width:0;text-align:start}
+.row-info b{
+  display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.row-info b span.name{overflow:hidden;text-overflow:ellipsis}
+.row-info small{
+  display:block;font-size:13px;margin-top:4px;direction:ltr;text-align:end;
+  color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.row-info small em{color:var(--accent2);font-style:normal;font-weight:600}
+.dl-btn{
+  min-width:72px;height:35px;padding:0 16px;border-radius:99px;
+  background:var(--accent);color:#fff;font-size:14.5px;font-weight:700;
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(232,76,36,.28);
+}
+
+/* Search Screen (Screenshot 001450) */
+.search-box{
+  height:50px;border-radius:99px;background:#161619;border:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;gap:10px;padding:0 16px;margin-bottom:20px;
+}
+.search-box svg{font-size:20px;color:#fff;opacity:.85}
+.search-box input{
+  flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:16.5px;min-width:0;
+}
+.search-box input::placeholder{color:#6f6f75}
+.search-sec-hd{
+  display:flex;align-items:center;justify-content:space-between;margin:6px 2px 12px;
+}
+.search-sec-hd b{font-size:18px;font-weight:700}
+.search-sec-hd.en{justify-content:flex-end;direction:ltr}
+.clear-btn{color:var(--muted);font-size:14.5px;font-weight:600}
+.chip-row{
+  display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;
+}
+.recent-chip{
+  display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;
+  border-radius:99px;background:#141416;border:1px solid rgba(255,255,255,.07);
+  color:#e88260;font-size:14.5px;font-weight:600;
+}
+.recent-chip span.rx{color:#d1603f;font-size:16px;line-height:1}
+.browse-chip{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:42px;padding:0 18px;border-radius:99px;
+  background:#111113;border:1px solid rgba(255,255,255,.09);
+  color:#e5e5ea;font-size:14.5px;font-weight:600;
+}
+.browse-chip:active{background:#222226}
+
+/* Sources Tab Grid (Screenshots 001343, 001452, 001456) */
+.src-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:22px}
+.src-card{
+  background:#141416;border:1px solid rgba(255,255,255,.05);border-radius:22px;
+  padding:16px;min-height:128px;min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+  text-align:start;position:relative;
+}
+.src-card.dashed{
+  background:#0c0c0e;border:1.5px dashed rgba(255,255,255,.16);
+}
+.src-card.add-card{
+  align-items:center;justify-content:center;gap:10px;text-align:center;
+}
+.src-card.add-card .plus-circle{
+  width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.08);
+  color:var(--accent);font-size:28px;font-weight:500;display:flex;align-items:center;justify-content:center;
+}
+.src-card.add-card b{color:#a84128;font-size:14.5px;font-weight:700;margin:0}
+.src-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%}
+.src-ico{
+  width:48px;height:48px;border-radius:14px;overflow:hidden;flex:none;
+  background:#232327;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:20px;color:#fff;
+}
+.src-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.src-ico svg{width:28px;height:28px}
+.src-ico.full svg{width:100%;height:100%}
+.src-card-body{width:100%;text-align:start;margin-top:12px}
+.src-card b{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:start}
+.src-card.my-card b{direction:rtl;text-align:start;font-size:16px}
+.src-card small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.src-plus{color:#8e8e93;font-size:20px;line-height:1;font-weight:500}
+
+/* Floating Glass Pill Bottom Navigation Bar */
+.nav-wrap{
+  position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));inset-inline:16px;z-index:20;
+  display:flex;justify-content:center;pointer-events:none;
+}
+.nav-pill{
+  pointer-events:auto;width:100%;max-width:420px;
+  display:flex;align-items:center;padding:5px;border-radius:99px;
+  background:rgba(20,20,24,.82);
+  backdrop-filter:blur(28px) saturate(165%);
+  -webkit-backdrop-filter:blur(28px) saturate(165%);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 14px 36px rgba(0,0,0,.68);
+  position:relative;
+}
+.nav-ind{
+  position:absolute;top:5px;bottom:5px;border-radius:99px;
+  background:rgba(255,255,255,.12);
+  transition:right .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1);
+}
+.nav-btn{
+  flex:1;height:56px;border-radius:99px;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:11.5px;font-weight:600;color:#d4d4d8;
+}
+.nav-btn svg{font-size:22px}
+.nav-btn.on{color:#fff}
+
+/* Sub-Pages (Category List, Profile, Subscription, My Apps, Notifications) */
+.subpage{
+  position:fixed;inset:0;z-index:30;background:#000;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:calc(10px + env(safe-area-inset-top)) 16px calc(116px + env(safe-area-inset-bottom));
+  transform:translateX(-100%);transition:transform .32s cubic-bezier(.22,1,.36,1);
+}
+.subpage.on{transform:none}
+.sub-hd{
+  display:flex;align-items:center;justify-content:space-between;height:48px;margin-bottom:10px;
+  position:sticky;top:0;background:linear-gradient(180deg,rgba(0,0,0,.92) 55%,rgba(0,0,0,0));
+  z-index:5;padding:4px 0;pointer-events:none;
+}
+.sub-hd>*{pointer-events:auto}
+.sub-hd b{font-size:19px;font-weight:700}
+.circle-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(36,36,40,.92);border:1px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;font-size:21px;color:#fff;
+}
+
+/* Profile Screen (Screenshot 001409) */
+.user-split{
+  border-radius:26px;overflow:hidden;margin:10px 0 14px;border:1px solid rgba(255,255,255,.08);
+  background:var(--accent);
+}
+.user-split-top{
+  background:#fce8e3;color:#111;padding:18px 20px;border-radius:24px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.user-split-top .meta{text-align:start;min-width:0}
+.user-split-top b{display:block;font-size:22px;font-weight:800}
+.user-split-top small{display:block;color:#7d6b66;font-size:14px;margin-top:4px;direction:ltr;text-align:start}
+.user-split-av{
+  width:64px;height:64px;border-radius:50%;overflow:hidden;
+  background:var(--accent);flex:none;
+}
+.user-split-av img{width:100%;height:100%;object-fit:cover}
+.user-split-bot{
+  background:var(--accent);color:#1a0905;padding:14px 22px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.user-split-bot b{font-size:24px;font-weight:800;display:block;line-height:1.1}
+.user-split-bot span.lbl{font-size:13px;font-weight:600;color:#4a1b0e}
+.user-split-bot .ch{font-size:22px;color:#1a0905}
+
+.cert-banner{
+  background:#0a0a0c;border:1px solid rgba(255,255,255,.08);border-radius:24px;
+  padding:16px 18px;display:flex;align-items:center;gap:14px;margin-bottom:22px;
+}
+.cert-badge-ico{
+  width:52px;height:52px;border-radius:16px;background:#19191d;
+  border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#d4d4d8;flex:none;
+}
+.cert-badge-ico svg{width:30px;height:30px}
+.cert-banner .mid{flex:1;min-width:0;text-align:start}
+.cert-banner b{display:block;font-size:17px;font-weight:700}
+.cert-banner small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.5}
+
+.list-sec-lbl{font-size:13.5px;color:var(--muted);margin:18px 6px 10px;font-weight:600;text-align:start}
+.sep-list{display:flex;flex-direction:column;gap:10px}
+.li-card{
+  width:100%;min-height:60px;padding:12px 16px;border-radius:20px;
+  background:#141416;border:1px solid rgba(255,255,255,.05);
+  display:flex;align-items:center;gap:12px;text-align:start;
+  font-size:16.5px;font-weight:600;
+}
+.li-card .ic{
+  width:36px;height:36px;border-radius:11px;background:#222226;
+  display:flex;align-items:center;justify-content:center;font-size:19px;color:#e5e5ea;flex:none;
+}
+.li-card .lbl{flex:1}
+.li-card .val{color:var(--muted);font-size:14px;font-weight:500}
+.li-card .arr{color:var(--muted);font-size:20px}
+
+/* Subscription Screen (Screenshot 001411) */
+.sub-user-card{
+  background:#0a0a0c;border:1px solid rgba(255,255,255,.08);border-radius:24px;
+  padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin:6px 0 18px;
+}
+.sub-user-card b{display:block;font-size:21px;font-weight:800}
+.sub-user-card small{display:block;color:var(--muted);font-size:14px;margin-top:4px;direction:ltr;text-align:start}
+.vip-card{
+  background:#0a0a0c;border:1px solid rgba(255,255,255,.08);border-radius:24px;
+  padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;
+}
+.vip-card b{font-size:21px;font-weight:800;display:block}
+.vip-card small{color:var(--muted);font-size:13.5px;display:block;margin-top:4px;line-height:1.45}
+.vip-crown{
+  width:62px;height:62px;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#fce79a 0%,#d7a73e 55%,#9e711d 100%);
+  color:#fff;display:flex;align-items:center;justify-content:center;flex:none;
+  box-shadow:0 8px 24px rgba(215,167,62,.35);
+}
+.vip-crown svg{width:32px;height:32px;fill:#fff;stroke:none}
+.device-card{
+  background:#0a0a0c;border:1px solid rgba(255,255,255,.08);border-radius:24px;
+  padding:18px;display:flex;align-items:center;gap:16px;
+}
+.device-card .d-info{flex:1;min-width:0;text-align:start}
+.device-card b{font-size:20px;font-weight:800;display:block;margin-bottom:6px}
+.device-card code{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;word-break:break-all;font-family:inherit;line-height:1.45}
+.phone-mock{
+  width:64px;height:122px;border-radius:16px;border:2px solid #8a8a8e;overflow:hidden;
+  background:#09090b;flex:none;position:relative;
+  box-shadow:0 6px 18px rgba(0,0,0,.6);
+}
+.phone-mock svg{width:100%;height:100%;display:block}
+
+/* Inputs & Buttons */
+.hybrid-card{
+  background:#141416;border:1px solid rgba(255,255,255,.07);border-radius:22px;
+  padding:16px;margin-bottom:14px;
+}
+.hybrid-card h3{font-size:15.5px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.seg{
+  display:flex;gap:6px;padding:4px;border-radius:16px;background:#0a0a0c;border:1px solid var(--line);margin-bottom:12px;
+}
+.seg button{
+  flex:1;height:40px;border-radius:12px;font-size:13.5px;font-weight:700;color:var(--muted);
+}
+.seg button.on{background:var(--accent);color:#fff}
+.mini-row{display:flex;gap:8px;margin-top:8px}
+.inp{
+  width:100%;height:46px;border-radius:14px;background:#0a0a0c;border:1px solid rgba(255,255,255,.12);
+  color:#fff;font:inherit;font-size:14.5px;padding:0 14px;outline:0;margin-bottom:10px;
+}
+.inp:focus{border-color:var(--accent)}
+.btn-soft{
+  height:44px;padding:0 16px;border-radius:99px;background:var(--surface2);
+  border:1px solid var(--line);font-weight:700;font-size:14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-primary{
+  width:100%;height:52px;border-radius:99px;background:var(--accent);color:#fff;
+  font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;box-shadow:0 6px 20px rgba(232,76,36,.32);
+}
+.btn-white{
+  width:100%;height:54px;border-radius:99px;background:linear-gradient(180deg,#ffffff 0%,#dcdce0 100%);color:#111;
+  font-weight:800;font-size:16.5px;display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:18px;box-shadow:0 8px 24px rgba(0,0,0,.45);
+}
+.btn-danger-soft{
+  width:100%;height:48px;border-radius:18px;background:rgba(255,69,58,.12);
+  border:1px solid rgba(255,69,58,.24);color:#ff6961;font-weight:700;font-size:15px;
+  display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;
+}
+
+.storage-card{background:#141416;border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:16px;margin-top:18px}
+.st-row{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:15px;font-weight:600}
+.st-row+.st-row{border-top:1px solid var(--line-soft)}
+.st-row .ic{width:34px;height:34px;border-radius:11px;background:#222226;display:flex;align-items:center;justify-content:center;font-size:17px;color:#e5e5ea;flex:none}
+.st-row .ic svg{width:18px;height:18px}
+.st-row .k{flex:1}.st-row .v{color:var(--muted);font-size:14px}
+
+.brand-footer{text-align:center;margin:26px 0 10px;color:var(--muted);font-size:12.5px}
+.brand-footer img{width:40px;height:40px;border-radius:12px;display:block;margin:0 auto 8px;border:1px solid var(--line)}
+
+/* Bottom Sheet (Screenshot 001416: blurred backdrop, rounded-32 dark card) */
+.sheet-bg{
+  position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  display:flex;align-items:flex-end;justify-content:center;padding:16px;
+  opacity:0;pointer-events:none;transition:opacity .24s ease;
+}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet-box{
+  width:100%;max-width:440px;max-height:86dvh;overflow-y:auto;
+  background:#0e0e10;border:1px solid rgba(255,255,255,.10);
+  border-radius:32px;
+  padding:22px 20px 22px;
+  transform:translateY(40px) scale(.97);transition:transform .32s cubic-bezier(.22,1,.36,1);
+}
+.sheet-bg.on .sheet-box{transform:none}
+.sheet-box h3{font-size:22px;font-weight:800;margin-bottom:6px}
+.sheet-box p{color:var(--muted);font-size:14px;line-height:1.55;margin-bottom:16px}
+.prog{height:8px;border-radius:99px;background:#26262a;overflow:hidden;margin:12px 0}
+.prog i{display:block;height:100%;width:10%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .3s ease}
+.lang-btn{
+  width:100%;height:56px;border-radius:18px;
+  background:linear-gradient(180deg,#2c2c30 0%,#18181b 100%);
+  border:1px solid rgba(255,255,255,.10);color:#fff;
+  font-size:16.5px;font-weight:700;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.lang-btn:last-child{margin-bottom:0}
+.lang-btn.on{
+  background:linear-gradient(180deg,#ffffff 0%,#e6e6ea 100%);
+  color:#111;border-color:#fff;
+}
+
+/* Toast */
+.toast{
+  position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;
+  transform:translate(-50%,-220%);opacity:0;z-index:80;
+  background:#1c1c1e;border:1px solid rgba(255,255,255,.14);color:#fff;
+  padding:11px 20px;border-radius:99px;font-weight:700;font-size:13.5px;
+  transition:.3s cubic-bezier(.22,1,.36,1);max-width:92%;text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.6);
+}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+/* Splash */
+#splash{
+  position:fixed;inset:0;z-index:99;background:#000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  transition:opacity .38s ease,transform .38s ease;
+}
+#splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#splash img{width:88px;height:88px;border-radius:26px;box-shadow:0 0 38px rgba(232,76,36,.45)}
+#splash b{font-size:24px;font-weight:800;letter-spacing:.2px}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <img id="splashLogo" alt="ReaxiStore">
+  <b>ReaxiStore</b>
+</div>
+
+<header class="top-bar">
+  <button class="bell-btn" id="openNotifBtn" aria-label="الإشعارات">
+    <span class="dot-badge"></span>
+    <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+  </button>
+  <span class="top-title" id="topCenterTitle">الرئيسية</span>
+  <button class="avatar-btn" id="openProfileBtn" aria-label="الملف الشخصي">
+    <img id="topLogo" alt="Reaxi">
+  </button>
+</header>
+
+<main id="view-home" class="view on"></main>
+<main id="view-explore" class="view"></main>
+<main id="view-search" class="view"></main>
+<main id="view-sources" class="view"></main>
+
+<nav class="nav-wrap" aria-label="التنقل الرئيسي">
+  <div class="nav-pill" id="navPill">
+    <div class="nav-ind" id="navInd"></div>
+    <button class="nav-btn on" data-tab="home">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z" fill="currentColor" stroke="none"/></svg>
+      <span data-i18n="nav_home">الرئيسية</span>
+    </button>
+    <button class="nav-btn" data-tab="explore">
+      <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6"/><path d="M12 10l-2.6 6.2M12 10l2.6 6.2M10.2 14h3.6"/></svg>
+      <span data-i18n="nav_explore">استكشاف</span>
+    </button>
+    <button class="nav-btn" data-tab="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+      <span data-i18n="nav_search">البحث</span>
+    </button>
+    <button class="nav-btn" data-tab="sources">
+      <svg viewBox="0 0 24 24"><path d="M18.5 5.5l-3 3M11.5 12.5l-3 3M5.5 18.5l3-3M14 4l6 6-3 3-6-6 3-3zM10 8l6 6-3 3-6-6 3-3z" stroke-width="1.85"/><path d="M17.5 2.5l-2 2M21.5 6.5l-2 2" stroke-width="1.85"/></svg>
+      <span data-i18n="nav_sources">المصادر</span>
+    </button>
+  </div>
+</nav>
+
+<div id="subpages"></div>
+
+<div class="sheet-bg" id="sheetBg">
+  <div class="sheet-box">
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="fileIpa" accept=".ipa,application/octet-stream" hidden>
+<input type="file" id="fileP12" accept=".p12,.pfx,application/x-pkcs12" hidden>
+<input type="file" id="fileMp" accept=".mobileprovision,application/octet-stream" hidden>
+
+<script src="apps_data.js"></script>
+<script>
+const LOGO_DATA = "data:image/jpeg;base64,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";
+const DEFAULT_SERVER = "https://reaxi-ipa.cyou";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+$("#splashLogo").src = LOGO_DATA;
+$("#topLogo").src = LOGO_DATA;
+
+// App State
+const Q = new URLSearchParams(location.search);
+if (Q.get("t")) localStorage.rx_t = Q.get("t");
+if (Q.get("server")) localStorage.rx_server = Q.get("server").replace(/\/$/, "");
+if (Q.get("udid")) {
+  localStorage.rx_udid = Q.get("udid");
+  localStorage.rx_model = Q.get("model") || "iPhone";
+}
+
+let SERVER = (localStorage.rx_server || (location.protocol.startsWith("http") && location.hostname.includes("reaxi-ipa") ? location.origin : DEFAULT_SERVER)).replace(/\/$/, "");
+let SIGN_MODE = localStorage.rx_mode || "server";
+let LANG = localStorage.rx_lang || "ar";
+let ME = null;
+let MYAPPS = [];
+let RECENT_SEARCHES = JSON.parse(localStorage.rx_recent || '[]');
+
+const I18N = {
+  ar: {
+    nav_home: "الرئيسية", nav_explore: "استكشاف", nav_search: "البحث", nav_sources: "المصادر",
+    other_apps: "تطبيقات أخرى", trending: "التطبيقات الرائجة", categories: "الفئات",
+    movies_sec: "أفلام ومسلسلات", live_sec: "بث مباشر", latest: "أحدث التطبيقات",
+    featured: "مميّزة", top_downloads: "الأكثر تنزيلًا", latest_games: "أحدث الألعاب",
+    dl: "تنزيل", search_ph: "ابحث عن تطبيق...", recent: "الأخيرة", clear_all: "مسح الكل",
+    your_sources: "مصادرك", my_apps: "تطبيقاتي", no_apps: "لا تطبيقات",
+    add_lib: "إضافة إلى المكتبة", recommended: "موصى به", profile: "الملف الشخصي",
+    balance: "الرصيد", your_cert: "شهادتك", manage: "ترقية", main_actions: "الإجراءات الرئيسية",
+    my_profile: "ملفي الشخصي", language: "اللغة", support: "الدعم والمساعدة",
+    help_center: "مركز المساعدة", report_issue: "الإبلاغ عن مشكلة", about_us: "معلومات عنا",
+    subscription: "الاشتراك", current_plan: "الخطة الحالية", my_device: "جهازي",
+    dl_cert: "تنزيل الشهادة", sign_mode: "وضع التوقيع"
+  },
+  en: {
+    nav_home: "Home", nav_explore: "Explore", nav_search: "Search", nav_sources: "Sources",
+    other_apps: "More Apps", trending: "Trending Apps", categories: "Categories",
+    movies_sec: "Movies & Series", live_sec: "Live TV", latest: "Latest Apps",
+    featured: "Featured", top_downloads: "Top Downloads", latest_games: "Latest Games",
+    dl: "Get", search_ph: "Search for an app...", recent: "Recent", clear_all: "Clear All",
+    your_sources: "Your Sources", my_apps: "My Apps", no_apps: "No apps yet",
+    add_lib: "Add to Library", recommended: "Recommended", profile: "Profile",
+    balance: "Balance", your_cert: "Your Certificate", manage: "Upgrade", main_actions: "Main Actions",
+    my_profile: "My Profile", language: "Language", support: "Support & Help",
+    help_center: "Help Center", report_issue: "Report an Issue", about_us: "About Us",
+    subscription: "Subscription", current_plan: "Current Plan", my_device: "My Device",
+    dl_cert: "Download Certificate", sign_mode: "Signing Mode"
+  },
+  ru: {
+    nav_home: "Главная", nav_explore: "Обзор", nav_search: "Поиск", nav_sources: "Источники",
+    other_apps: "Другие приложения", trending: "Популярные", categories: "Категории",
+    movies_sec: "Фильмы и сериалы", live_sec: "Прямой эфир", latest: "Новинки",
+    featured: "Рекомендуемое", top_downloads: "Топ загрузок", latest_games: "Новые игры",
+    dl: "Скачать", search_ph: "Поиск приложений...", recent: "Недавние", clear_all: "Очистить",
+    your_sources: "Ваши источники", my_apps: "Мои приложения", no_apps: "Нет приложений",
+    add_lib: "Добавить в библиотеку", recommended: "Рекомендуемые", profile: "Профиль",
+    balance: "Баланс", your_cert: "Ваш сертификат", manage: "Улучшить", main_actions: "Основные действия",
+    my_profile: "Мой профиль", language: "Язык", support: "Поддержка",
+    help_center: "Центр помощи", report_issue: "Сообщить о проблеме", about_us: "О нас",
+    subscription: "Подписка", current_plan: "Текущий план", my_device: "Моё устройство",
+    dl_cert: "Скачать сертификат", sign_mode: "Режим подписи"
+  }
+};
+const t = k => (I18N[LANG] && I18N[LANG][k]) || I18N.ar[k] || k;
+
+let SOURCES = (Array.isArray(window.__REAXI_SOURCES__) && window.__REAXI_SOURCES__.length)
+  ? window.__REAXI_SOURCES__
+  : [{"id": "aidoku", "name": "Aidoku Source", "url": "https://aidoku.app/altstore.json", "count": 1, "subtitle": "قراءة المانجا", "color": "#e60049", "icon": "", "iconKey": "aidoku"}, {"id": "sidestore-picks", "name": "SideStore Team Picks", "url": "https://community-apps.sidestore.io/sidecommunity.json", "count": 23, "subtitle": "تطبيقات مختارة", "color": "linear-gradient(135deg,#00c6ff,#7b2ff7)", "icon": "https://sidestore.io/img/icon.png", "iconKey": "sidestore"}, {"id": "alan-repo", "name": "Alan's Gigantic Repo", "url": "https://alts.nu/repo.json", "count": 996, "subtitle": "مكتبة ضخمة", "color": "#132908", "icon": "", "iconKey": "alan"}, {"id": "altstore-official", "name": "AltStore", "url": "https://cdn.altstore.io/file/altstore/apps.json", "count": 6, "subtitle": "مصدر AltStore الرسمي", "color": "#2f8f83", "icon": "https://altstore.io/images/icon.png", "iconKey": "altstore"}, {"id": "crystall1ne", "name": "crystall1ne.dev", "url": "https://crystall1ne.dev/source.json", "count": 2, "subtitle": "مصدر crystall1ne", "color": "#2b2b30", "icon": "", "iconKey": "crystall1ne"}, {"id": "flycast-ios", "name": "Flycast-iOS26", "url": "https://raw.githubusercontent.com/flyinghead/flycast/master/altstore.json", "count": 1, "subtitle": "محاكي دريم كاست", "color": "#12061e", "icon": "", "iconKey": "flycast"}, {"id": "itorrent", "name": "iTorrent Source", "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json", "count": 1, "subtitle": "تورنت للآيفون", "color": "#c9203d", "icon": "", "iconKey": "itorrent"}, {"id": "manic-emu", "name": "Manic EMU", "url": "https://manicemu.site/altstore/source.json", "count": 1, "subtitle": "محاكي ألعاب شامل", "color": "#e5092b", "icon": "", "iconKey": "manic"}, {"id": "oatmealdome", "name": "OatmealDome's AltStore", "url": "https://altstore.oatmealdome.me", "count": 2, "subtitle": "محاكيات Dolphin/Play!", "color": "#ffffff", "icon": "", "iconKey": "oatmealdome"}, {"id": "fastsign", "name": "FastSign", "url": "https://fastsign.dev/repo.json", "subtitle": "مصدر FastSign", "color": "#32d74b", "count": 16614}, {"id": "apptesters", "name": "AppTesters", "url": "https://repository.apptesters.org", "subtitle": "مستودع AppTesters", "color": "#e84c24", "count": 10912}, {"id": "reaxi-official", "name": "ReaxiStore Official", "url": "https://ikiraplus.pages.dev/IPA-AR.json", "subtitle": "المصدر الرسمي العربي", "color": "#e84c24", "count": 2456}, {"id": "swaggyp36000", "name": "TrollStore IPAs", "url": "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/apps_esign.json", "subtitle": "مكتبة TrollStore الضخمة", "color": "#ff9f0a", "count": 623}, {"id": "nabzclan", "name": "NabzClan", "url": "https://appstore.nabzclan.vip/repos/altstore.php", "subtitle": "ألعاب وتطبيقات VIP", "color": "#5e5ce6", "count": 340}, {"id": "cypwn", "name": "CyPwn IPA Library", "url": "https://ipa.cypwn.xyz/cypwn.json", "subtitle": "تطبيقات وألعاب معدلة", "color": "#ff375f", "count": 209}, {"id": "cypwn-ts", "name": "CyPwn TrollStore", "url": "https://ipa.cypwn.xyz/cypwn_ts.json", "subtitle": "تطبيقات TrollStore", "color": "#bf5af2", "count": 127}, {"id": "quantum", "name": "QuantumSource", "url": "https://quarksources.github.io/quantumsource.json", "subtitle": "مصدر Quantum", "color": "#ff453a", "count": 38}, {"id": "wuxu-complete", "name": "WuXu Complete", "url": "https://wuxu1.github.io/wuxu-complete.json", "subtitle": "مكتبة WuXu الكاملة", "color": "#0a84ff", "count": 37}, {"id": "wuxu-plus", "name": "WuXu Complete Plus", "url": "https://wuxu1.github.io/wuxu-complete-plus.json", "subtitle": "تطبيقات بلس شاملة", "color": "#30d158", "count": 37}, {"id": "quantum-plus", "name": "QuantumSource++", "url": "https://quarksources.github.io/quantumsource++.json", "subtitle": "مصدر Quantum بلس", "color": "#ff6961", "count": 35}, {"id": "altstore-rus", "name": "AltStoreRus", "url": "https://raw.githubusercontent.com/vizunchik/AltStoreRus/master/apps.json", "subtitle": "مكتبة عالمية", "color": "#64d2ff", "count": 18}, {"id": "driftywinds", "name": "DriftyWinds", "url": "https://driftywinds.github.io/AltStore/apps.json", "subtitle": "تطبيقات DriftyWinds", "color": "#64d2ff", "count": 10}, {"id": "ripestore", "name": "RipeStore", "url": "https://raw.githubusercontent.com/RipeStore/repos/main/RipeStore.json", "subtitle": "متجر RipeStore", "color": "#32d74b", "count": 9}, {"id": "randomblock1", "name": "RandomBlock1", "url": "https://randomblock1.com/altstore/apps.json", "subtitle": "مصدر RandomBlock1", "color": "#ff9f0a", "count": 8}, {"id": "dvntm0", "name": "dvntm0 Repo", "url": "https://raw.githubusercontent.com/dvntm0/AltStore/refs/heads/main/repo.json", "subtitle": "تطبيقات بلس محدثة", "color": "#ff9f0a", "count": 7}, {"id": "apps-altstore", "name": "AltStore Apps", "url": "https://apps.altstore.io", "subtitle": "مستودع AltStore", "color": "#007aff", "count": 6}, {"id": "fouadraheb", "name": "Fouad Raheb", "url": "https://altstore.fouadraheb.com", "subtitle": "واتساب وإنستغرام بلس", "color": "#24c867", "count": 6}, {"id": "asjrx", "name": "Asjrx Source", "url": "https://asjrx.github.io/source.json", "subtitle": "مصدر Asjrx", "color": "#bf5af2", "count": 6}, {"id": "provenance", "name": "Provenance Emulator", "url": "https://provenance-emu.com/apps.json", "subtitle": "محاكيات الألعاب", "color": "#ffd60a", "count": 4}, {"id": "utm-repo", "name": "UTM Virtual Machines", "url": "https://alt.getutm.app", "subtitle": "أنظمة وهمية", "color": "#007aff", "count": 2}, {"id": "arichorn", "name": "Arichornlover", "url": "https://raw.githubusercontent.com/arichornlover/arichornlover.github.io/main/apps.json", "subtitle": "يوتيوب uYouEnhanced", "color": "#ff3b30", "count": 1}, {"id": "esign-hub", "name": "YTLitePlus", "url": "https://raw.githubusercontent.com/YTLitePlus/YTLitePlus-Altstore/main/apps.json", "subtitle": "يوتيوب بلس محدث", "color": "#ff3b30", "count": 1}, {"id": "ish-repo", "name": "iSH Linux", "url": "https://raw.githubusercontent.com/RipeStore/repos/main/ish.json", "subtitle": "لينكس على الآيفون", "color": "#98989d", "count": 1}];
+
+const CATEGORIES = [
+  { id: "social", name: "التواصل الاجتماعي", color: "#ff6b35", icon: `<svg viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.3 3 10.4c0 2.3 1.2 4.3 3.2 5.7-.2 1.2-.8 2.6-1.6 3.5 1.8-.2 3.5-.9 4.8-1.9.8.2 1.7.3 2.6.3 5 0 9-3.3 9-7.6S17 3 12 3z"/></svg>` },
+  { id: "games", name: "ألعاب", color: "#ffd60a", icon: `<svg viewBox="0 0 24 24"><path d="M6.5 6h11A4.5 4.5 0 0 1 22 10.5v2.2c0 2.8-1.9 5.3-4.6 5.8-.9.2-1.8-.1-2.4-.8L13.6 16h-3.2L9 17.7c-.6.7-1.5 1-2.4.8C3.9 18 2 15.5 2 12.7v-2.2A4.5 4.5 0 0 1 6.5 6zm1 3v2h-2v1.8h2v2h1.8v-2h2V11h-2V9H7.5zm7.8 1a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm2.6 2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg>` },
+  { id: "movies", name: "أفلام ومسلسلات", color: "#5e5ce6", icon: `<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5V9H4V5.5zm2-.5l-1 3h2.2l1-3H6zm4.2 0l-1 3h2.2l1-3h-2.2zm4.2 0l-1 3h2.2l1-3h-2.2zM4 10.8h16v7.7A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-7.7z"/></svg>` },
+  { id: "tools", name: "أدوات", color: "#d49b38", icon: `<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>` },
+  { id: "photo", name: "صور وفيديو", color: "#bf5af2", icon: `<svg viewBox="0 0 24 24"><path d="M9 4l1.5 2H17a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h2zm3 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>` },
+  { id: "live", name: "بث مباشر", color: "#ff3b30", icon: `<svg viewBox="0 0 24 24"><path d="M12 7.2L8.4 3.6a1 1 0 0 0-1.4 1.4L9.2 7.2H5A2.8 2.8 0 0 0 2.2 10v8A2.8 2.8 0 0 0 5 20.8h14a2.8 2.8 0 0 0 2.8-2.8v-8A2.8 2.8 0 0 0 19 7.2h-4.2L17 5a1 1 0 0 0-1.4-1.4L12 7.2zM5 9.6h14a.4.4 0 0 1 .4.4v8a.4.4 0 0 1-.4.4H5a.4.4 0 0 1-.4-.4v-8a.4.4 0 0 1 .4-.4z"/></svg>` },
+  { id: "tweaked", name: "تطبيقات معدلة", color: "#ff9f0a", icon: `<svg viewBox="0 0 24 24"><path d="M21 6.5l-2.5 2.5-3.5-3.5L17.5 3a5 5 0 0 0-6.4 6.4L3 17.5 6.5 21l8.1-8.1A5 5 0 0 0 21 6.5zM8.5 17.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>` },
+  { id: "vpn", name: "VPN", color: "#32d74b", icon: `<svg viewBox="0 0 24 24"><path d="M12 2L4 5.6v5.8c0 5 3.4 9.6 8 10.6 4.6-1 8-5.6 8-10.6V5.6L12 2zm-1.1 13.7l-3.2-3.2 1.4-1.4 1.8 1.8 4.4-4.4 1.4 1.4-5.8 5.8z"/></svg>` },
+  { id: "modgames", name: "ألعاب مهكرة", color: "#98989d", icon: `<svg viewBox="0 0 24 24"><path d="M12 2a8 8 0 0 0-8 8v9.5c0 .9 1 1.4 1.7.9l2.3-1.7 2.2 1.7c.7.5 1.6.5 2.3 0l2.2-1.7 2.3 1.7c.7.5 1.7 0 1.7-.9V10a8 8 0 0 0-8-8zm-3 8.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-3 5.3c-1.3 0-2.4-.9-2.4-2h4.8c0 1.1-1.1 2-2.4 2z"/></svg>` },
+  { id: "ai", name: "ذكاء اصطناعي", color: "#0a84ff", icon: `<svg viewBox="0 0 24 24"><path d="M11 2h2v3h3.5A3.5 3.5 0 0 1 20 8.5v7a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 15.5v-7A3.5 3.5 0 0 1 7.5 5H11V2zM9 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-5 5.2v1.3h4v-1.3h-4z"/></svg>` },
+  { id: "music", name: "موسيقى", color: "#30d158", icon: `<svg viewBox="0 0 24 24"><path d="M19 3v12.5a3.5 3.5 0 1 1-2-3.16V7.5l-7 1.75v8.25a3.5 3.5 0 1 1-2-3.16V6.2L19 3z"/></svg>` },
+  { id: "health", name: "صحة ولياقة", color: "#ff375f", icon: `<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>` }
+];
+
+const EXTRA_BROWSE_CHIPS = [
+  { id: "tweaked", name: "نمط الحياة" },
+  { id: "tools", name: "تعليم" }
+];
+
+const VERIFIED_SVG = `<svg viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>`;
+
+const LAUREL_L = `<svg viewBox="0 0 24 24"><path d="M17 3c-2 2-4 5-4 9s2 7 4 9c-.6-2.5-.8-5.5-.8-9S16.4 5.5 17 3zm-4.5 2c-1.8 1.8-3 4.2-3 7s1.2 5.2 3 7c-.4-2-.6-4.4-.6-7s.2-5 .6-7zm-4.2 3C7 9.4 6.2 11 6.2 12s.8 2.6 2.1 4c-.3-1.3-.4-2.6-.4-4s.1-2.7.4-4z"/></svg>`;
+const LAUREL_R = `<svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M17 3c-2 2-4 5-4 9s2 7 4 9c-.6-2.5-.8-5.5-.8-9S16.4 5.5 17 3zm-4.5 2c-1.8 1.8-3 4.2-3 7s1.2 5.2 3 7c-.4-2-.6-4.4-.6-7s.2-5 .6-7zm-4.2 3C7 9.4 6.2 11 6.2 12s.8 2.6 2.1 4c-.3-1.3-.4-2.6-.4-4s.1-2.7.4-4z"/></svg>`;
+
+// Custom crisp icons for Recommended Sources matching screenshots 001343, 001452, 001456
+function sourceIconHTML(s) {
+  const key = s.iconKey || "";
+  if (key === "sidestore") {
+    return `<div class="src-ico full" style="background:linear-gradient(135deg,#00c2ff,#3b6ef8 52%,#8b2bf7)"><svg viewBox="0 0 48 48"><path d="M13 24h22M24 12v24M24 12l-6 6M24 12l6 6M16 32c0-4 3-8 8-8s8 4 8 8" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+  }
+  if (key === "aidoku") {
+    return `<div class="src-ico full" style="background:#e60049"><svg viewBox="0 0 48 48"><text x="50%" y="56%" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="26" font-weight="800" font-family="sans-serif">読</text></svg></div>`;
+  }
+  if (key === "alan") {
+    return `<div class="src-ico full" style="background:#15270b"><svg viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="2" fill="#a8ff2f"/><rect x="12" y="12" width="10" height="24" fill="#6ab519"/></svg></div>`;
+  }
+  if (key === "altstore") {
+    return `<div class="src-ico full" style="background:linear-gradient(145deg,#3ea396,#256d69)"><svg viewBox="0 0 48 48"><path d="M24 10l9 14-9 14-9-14z" fill="#e6f7f5"/><circle cx="24" cy="24" r="7" fill="#ffffff"/></svg></div>`;
+  }
+  if (key === "crystall1ne") {
+    return `<div class="src-ico full" style="background:#26262a"><svg viewBox="0 0 48 48"><rect width="24" height="48" fill="#18181b"/><rect x="24" width="24" height="48" fill="#e4e4e7"/><circle cx="24" cy="24" r="11" fill="#8e8e93" opacity=".5"/><text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="20" font-weight="800">C</text></svg></div>`;
+  }
+  if (key === "flycast") {
+    return `<div class="src-ico full" style="background:#0e0717"><svg viewBox="0 0 48 48"><path d="M24 24c0-3 3-5 6-4 5 1 6 7 3 11-4 5-12 5-16 0-5-7-3-16 4-20 9-5 20-1 23 8" stroke="#9b30ff" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg></div>`;
+  }
+  if (key === "itorrent") {
+    return `<div class="src-ico full" style="background:#c41e3a"><svg viewBox="0 0 48 48"><path d="M16 14h16M24 14v18M17 25l7 7 7-7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+  }
+  if (key === "oatmealdome") {
+    return `<div class="src-ico full" style="background:#ffffff"><svg viewBox="0 0 48 48"><path d="M9 28c6-10 18-13 28-8-3 2-5 4-6 7 3 0 6 1 8 3-5 0-9-1-12-2-4 3-9 4-14 2l-4-2z" fill="#1a8cff"/></svg></div>`;
+  }
+  if (key === "manic") {
+    return `<div class="src-ico full" style="background:#e3062c"><svg viewBox="0 0 48 48"><path d="M14 32l8-16h6l6 16M18 26h13" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+  }
+  const bg = s.color || "#252529";
+  if (s.icon) {
+    return `<div class="src-ico" style="background:${bg}"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(s.icon)}" onerror="this.remove()"></div>`;
+  }
+  return `<div class="src-ico" style="background:${bg}">${esc((s.name || "S")[0].toUpperCase())}</div>`;
+}
+
+function arAppCount(n) {
+  n = Number(n) || 0;
+  if (n === 0) return "لا تطبيقات";
+  if (n === 1) return "تطبيق واحد";
+  if (n === 2) return "تطبيقان";
+  if (n >= 3 && n <= 10) return n + " تطبيقات";
+  return n + " تطبيقًا";
+}
+
+let APPS = [];
+const hasNativeBridge = () => !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.reaxiSigner);
+const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const toast = m => {
+  const el = $("#toast");
+  el.textContent = m;
+  el.classList.add("on");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("on"), 2600);
+};
+const appInitial = n => (String(n || "R").trim()[0] || "R").toUpperCase();
+const FALLBACK_GRADS = [
+  "linear-gradient(135deg,#2c3e50,#4ca1af)",
+  "linear-gradient(135deg,#3a1c71,#d76d77)",
+  "linear-gradient(135deg,#134e5e,#71b280)",
+  "linear-gradient(135deg,#e84c24,#f39c12)",
+  "linear-gradient(135deg,#232526,#414345)",
+  "linear-gradient(135deg,#1d4350,#a43931)"
+];
+const appGrad = n => FALLBACK_GRADS[Math.abs([...String(n||"R")].reduce((h,c)=>h+c.charCodeAt(0),0)) % FALLBACK_GRADS.length];
+const appImg = (a, cls) => {
+  const src = a.icon ? (a.icon.startsWith("/") ? SERVER + a.icon : a.icon) : "";
+  const fb = (a.col && a.col !== "#252529") ? a.col : appGrad(a.n);
+  return `<div class="${cls}" style="background:${src ? "#1c1c1e" : fb}">${src ? `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(src)}" onerror="this.parentNode.style.background='${fb}';this.parentNode.textContent='${esc(appInitial(a.n))}';this.remove()">` : esc(appInitial(a.n))}</div>`;
+};
+const openSheet = html => { $("#sheetBody").innerHTML = html; $("#sheetBg").classList.add("on"); };
+const closeSheet = () => { $("#sheetBg").classList.remove("on"); };
+
+function formatSizeText(rawVal) {
+  if (!rawVal && rawVal !== 0) return "IPA";
+  if (typeof rawVal === "string") {
+    const s = rawVal.trim();
+    if (!s) return "IPA";
+    if (/mb|gb|kb/i.test(s)) return s;
+    const num = parseFloat(s);
+    if (!isNaN(num)) return num.toFixed(num >= 100 ? 1 : 2) + " MB";
+    return s;
+  }
+  const n = Number(rawVal);
+  if (isNaN(n) || n <= 0) return "IPA";
+  if (n > 1048576) return (n / 1048576).toFixed(2) + " MB";
+  return n.toFixed(n >= 100 ? 1 : 2) + " MB";
+}
+
+function normalizeApp(raw, i) {
+  const v = (raw.versions && raw.versions[0]) || raw;
+  const sz = formatSizeText(v.size !== undefined ? v.size : (raw.size !== undefined ? raw.size : raw.s));
+  const name = raw.name || raw.n || "App";
+  const l = (name + " " + (raw.subtitle || "") + " " + (raw.bundleIdentifier || "")).toLowerCase();
+  const validCats = new Set(CATEGORIES.map(c => c.id));
+  let cat = raw.cat || raw.category || "";
+  if (!validCats.has(cat)) {
+    if (/game|pool|pubg|gta|dls|legend|minecraft/.test(l)) cat = "games";
+    else if (/snap|insta|tiktok|whats|tele|discord|twitter/.test(l)) cat = "social";
+    else if (/cinema|movie|film|fasel|hitv|short/.test(l)) cat = "movies";
+    else if (/tv|iptv|live|sport|bein|yacine/.test(l)) cat = "live";
+    else if (/vpn|shadow|proxy|adguard/.test(l)) cat = "vpn";
+    else if (/ai|chat|gpt|smith/.test(l)) cat = "ai";
+    else if (/music|spot|audio/.test(l)) cat = "music";
+    else if (/photo|capcut|video|cam/.test(l)) cat = "photo";
+    else if (/health|fit|gym|workout/.test(l)) cat = "health";
+    else cat = "tweaked";
+  }
+  return {
+    id: raw.id || "a-" + i + "-" + Math.random().toString(36).slice(2, 6),
+    n: name,
+    v: String(v.version || raw.version || raw.v || "1.0"),
+    s: sz,
+    cat,
+    bundle: raw.bundleIdentifier || raw.bundle || "",
+    icon: raw.iconURL || raw.icon || "",
+    ipa: v.downloadURL || raw.downloadURL || raw.ipa || "",
+    col: raw.tintColor || raw.col || "#252529",
+    verified: !!raw.verified,
+    trending: !!raw.trending,
+    featured: !!raw.featured,
+    sub: raw.subtitle || raw.localizedDescription || "",
+    src: raw.source || ""
+  };
+}
+
+function tileHTML(a) {
+  return `<div class="app-tile" data-install="${esc(a.id)}">
+    <div class="tile-wrap">
+      ${appImg(a, "tile-ico")}
+      ${a.verified ? `<span class="tile-verified">${VERIFIED_SVG}</span>` : ""}
+    </div>
+    <b>${esc(a.n)}</b>
+    <small>v${esc(a.v)} - ${esc(a.s)}</small>
+  </div>`;
+}
+
+function rowHTML(a) {
+  return `<div class="app-row">
+    ${appImg(a, "row-ico")}
+    <div class="row-info">
+      <b><span class="name">${esc(a.n)}</span>${a.verified ? `<span class="verified-badge">${VERIFIED_SVG}</span>` : ""}</b>
+      <small><em>${esc(a.s)}</em> • v${esc(a.v)}</small>
+    </div>
+    <button class="dl-btn" data-install="${esc(a.id)}">${t("dl")}</button>
+  </div>`;
+}
+
+function applyLangLabels() {
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+  $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+}
+
+function renderHome() {
+  const featured = APPS.filter(a => a.featured);
+  const heroList = featured.length ? featured.slice(0, 3) : APPS.filter(a => a.icon).slice(0, 3);
+  const other = APPS.filter(a => a.icon).slice(1, 9);
+  const trending = APPS.filter(a => a.trending && a.icon).slice(0, 10);
+  const movies = APPS.filter(a => a.cat === "movies" && a.icon).slice(0, 8);
+  const live = APPS.filter(a => a.cat === "live" && a.icon).slice(0, 8);
+  const latest = APPS.filter(a => a.icon && /[a-zA-Z\u0600-\u06FF]/.test(a.n)).slice(10, 18);
+
+  $("#view-home").innerHTML = `
+    <div class="page-h1"><span>${t("nav_home")}</span></div>
+    <div class="hero-row">
+      ${heroList.map(h => `
+        <div class="hero-card" data-install="${esc(h.id)}">
+          ${h.icon ? `<img class="hero-bg" loading="lazy" referrerpolicy="no-referrer" src="${esc(h.icon)}" onerror="this.remove()">` : ""}
+          <div class="hero-grad"></div>
+          <div class="hero-info">
+            <b>${esc(h.n)}</b>
+            <span>${esc(h.sub || "Fully Unlocked")}</span>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+
+    <button class="sec-head" data-seeall="all"><b>${t("other_apps")}</b><span class="chev">‹</span></button>
+    <div class="h-shelf">${other.map(tileHTML).join("")}</div>
+
+    <div class="sec-divider"></div>
+    <button class="sec-head" data-seeall="trending"><b>${t("trending")}</b><span class="chev">‹</span></button>
+    <div class="h-shelf">${(trending.length ? trending : APPS.slice(0, 8)).map(tileHTML).join("")}</div>
+
+    <div class="sec-divider"></div>
+    <button class="sec-head" data-seeall="all"><b>${t("categories")}</b><span class="chev">‹</span></button>
+    <div class="cat-grid">
+      ${CATEGORIES.map(c => `
+        <button class="cat-pill" data-cat="${c.id}">
+          <span class="ci" style="color:${c.color}">${c.icon}</span>
+          <span class="cname">${c.name}</span>
+        </button>`).join("")}
+    </div>
+
+    ${movies.length ? `<button class="sec-head" data-cat="movies"><b>${t("movies_sec")}</b><span class="chev">‹</span></button><div class="h-shelf">${movies.map(tileHTML).join("")}</div>` : ""}
+    ${live.length ? `<button class="sec-head" data-cat="live"><b>${t("live_sec")}</b><span class="chev">‹</span></button><div class="h-shelf">${live.map(tileHTML).join("")}</div>` : ""}
+
+    <button class="sec-head" data-seeall="latest"><b>${t("latest")}</b><span class="chev">‹</span></button>
+    <div class="h-shelf">${(latest.length ? latest : APPS.slice(0, 8)).map(tileHTML).join("")}</div>
+  `;
+}
+
+function renderExplore() {
+  const f = APPS.find(a => a.featured) || APPS[0];
+  const top = APPS.filter(a => a.trending && a.icon).slice(0, 10);
+  const games = APPS.filter(a => (a.cat === "games" || a.cat === "modgames") && a.icon).slice(0, 10);
+  $("#view-explore").innerHTML = `
+    <div class="page-h1"><span>${t("nav_explore")}</span></div>
+    ${f ? `
+    <div class="feat-card">
+      <div class="feat-top">
+        ${appImg(f, "feat-ico")}
+        <span class="gold-badge">${LAUREL_R}<span>${t("featured")}</span>${LAUREL_L}</span>
+      </div>
+      <div class="feat-bot">
+        <div class="meta">
+          <b>${esc(f.n)}</b>
+          <small>v${esc(f.v)} - ${esc(f.s)}</small>
+        </div>
+        <button class="dl-btn" data-install="${esc(f.id)}">${t("dl")}</button>
+      </div>
+    </div>` : ""}
+
+    <button class="sec-head" data-seeall="trending"><b>${t("top_downloads")}</b><span class="chev">‹</span></button>
+    <div class="h-shelf">${(top.length ? top : APPS.slice(0, 8)).map(tileHTML).join("")}</div>
+
+    <div class="sec-divider"></div>
+    <button class="sec-head" data-cat="games"><b>${t("latest_games")}</b><span class="chev">‹</span></button>
+    <div class="h-shelf">${(games.length ? games : APPS.slice(0, 8)).map(tileHTML).join("")}</div>
+  `;
+}
+
+function renderSearchContent(query = "") {
+  const q = query.trim().toLowerCase();
+  const box = $("#searchContentArea");
+  if (!box) return;
+  if (!q) {
+    box.innerHTML = `
+      ${RECENT_SEARCHES.length ? `
+        <div class="search-sec-hd">
+          <b>${t("recent")}</b>
+          <button class="clear-btn" id="clearRecentsBtn">${t("clear_all")}</button>
+        </div>
+        <div class="chip-row">
+          ${RECENT_SEARCHES.map((r, idx) => `
+            <button class="recent-chip" data-recent-q="${esc(r)}">
+              <span>${esc(r)}</span>
+              <span class="rx" data-del-recent="${idx}">×</span>
+            </button>`).join("")}
+        </div>
+      ` : ""}
+      <div class="search-sec-hd en"><b>Browse by Category</b></div>
+      <div class="chip-row">
+        ${CATEGORIES.map(c => `<button class="browse-chip" data-cat="${c.id}">${c.name}</button>`).join("")}
+        ${EXTRA_BROWSE_CHIPS.map(c => `<button class="browse-chip" data-cat="${c.id}">${c.name}</button>`).join("")}
+      </div>
+    `;
+    return;
+  }
+  const list = APPS.filter(a => (a.n + " " + a.bundle + " " + a.cat + " " + a.src).toLowerCase().includes(q));
+  box.innerHTML = list.length
+    ? list.slice(0, 80).map(rowHTML).join("") + (list.length > 80 ? `<p style="text-align:center;color:var(--muted);padding:16px 0;font-size:13px">يظهر أول 80 من أصل ${list.length} تطبيق</p>` : "")
+    : `<p style="text-align:center;color:var(--muted);margin-top:40px">لا توجد تطبيقات مطابقة</p>`;
+}
+
+function renderSearch(query = "") {
+  if ($("#searchInput")) {
+    $("#searchInput").value = query;
+    renderSearchContent(query);
+    return;
+  }
+  $("#view-search").innerHTML = `
+    <div class="page-h1"><span>${t("nav_search")}</span></div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input id="searchInput" type="search" placeholder="${t("search_ph")}" value="${esc(query)}">
+    </div>
+    <div id="searchContentArea"></div>
+  `;
+  renderSearchContent(query);
+  const inp = $("#searchInput");
+  inp.addEventListener("input", e => renderSearchContent(e.target.value));
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const v = inp.value.trim();
+      if (v && !RECENT_SEARCHES.includes(v)) {
+        RECENT_SEARCHES.unshift(v);
+        RECENT_SEARCHES = RECENT_SEARCHES.slice(0, 8);
+        localStorage.rx_recent = JSON.stringify(RECENT_SEARCHES);
+      }
+    }
+  });
+}
+
+function renderSources() {
+  const myCount = MYAPPS.length;
+  $("#view-sources").innerHTML = `
+    <div class="page-h1"><span>${t("nav_sources")}</span></div>
+    <div class="sec-head" style="margin-top:4px"><b>${t("your_sources")}</b></div>
+    <div class="src-grid">
+      <button class="src-card add-card" id="addLibraryBtn">
+        <div class="plus-circle">+</div>
+        <b>${t("add_lib")}</b>
+      </button>
+      <button class="src-card my-card" id="openMyAppsBtn">
+        <div class="src-card-top">
+          <div class="src-ico" style="background:#26262a"><svg viewBox="0 0 24 24" style="width:26px;height:26px;stroke:#b0b0b6"><path d="M12 3l9 5-9 5-9-5 9-5z" fill="#b0b0b6" stroke="none" opacity=".95"/><path d="M3 12l9 5 9-5" fill="none" stroke-width="2.1"/><path d="M3 16l9 5 9-5" fill="none" stroke-width="2.1"/></svg></div>
+          <span class="src-plus">‹</span>
+        </div>
+        <div class="src-card-body">
+          <b>${t("my_apps")}</b>
+          <small>${myCount ? arAppCount(myCount) : t("no_apps")}</small>
+        </div>
+      </button>
+    </div>
+
+    <div class="sec-head"><b>${t("recommended")}</b></div>
+    <div class="src-grid">
+      ${SOURCES.map(s => `
+        <button class="src-card dashed" data-open-src="${esc(s.id)}">
+          <div class="src-card-top">
+            ${sourceIconHTML(s)}
+            <span class="src-plus">+</span>
+          </div>
+          <div class="src-card-body">
+            <b>${esc(s.name)}</b>
+            <small>${esc(arAppCount(s.count))}</small>
+          </div>
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
+
+function switchTab(tab) {
+  $$(".view").forEach(v => v.classList.remove("on"));
+  const v = $("#view-" + tab);
+  if (v) v.classList.add("on");
+  $$(".nav-btn").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  const titles = { home: t("nav_home"), explore: t("nav_explore"), search: t("nav_search"), sources: t("nav_sources") };
+  $("#topCenterTitle").textContent = titles[tab] || "ReaxiStore";
+  $("#topCenterTitle").classList.toggle("show", (v && v.scrollTop > 36));
+  $("#openNotifBtn").classList.toggle("hide", tab !== "home");
+  $("#openProfileBtn").classList.toggle("hide", tab === "search");
+  moveNavInd();
+  if (tab === "home") renderHome();
+  if (tab === "explore") renderExplore();
+  if (tab === "search") renderSearch($("#searchInput") ? $("#searchInput").value : "");
+  if (tab === "sources") renderSources();
+}
+
+function moveNavInd() {
+  const pill = $("#navPill"), ind = $("#navInd"), act = $(".nav-btn.on");
+  if (!pill || !ind || !act) return;
+  const pr = pill.getBoundingClientRect(), ar = act.getBoundingClientRect();
+  ind.style.left = "auto";
+  ind.style.width = ar.width + "px";
+  ind.style.right = (pr.right - ar.right) + "px";
+}
+
+function pushSubpage(id, title, bodyHTML, leftBtnHTML = `<div style="width:42px"></div>`) {
+  const old = $("#sub-" + id);
+  if (old) old.remove();
+  const el = document.createElement("div");
+  el.className = "subpage";
+  el.id = "sub-" + id;
+  el.innerHTML = `
+    <div class="sub-hd">
+      <button class="circle-btn" data-close-sub="${id}">›</button>
+      <b>${esc(title)}</b>
+      ${leftBtnHTML}
+    </div>
+    ${bodyHTML}
+  `;
+  $("#subpages").appendChild(el);
+  requestAnimationFrame(() => el.classList.add("on"));
+}
+
+function openCategory(catId, customTitle = "") {
+  let list = APPS, title = customTitle;
+  if (catId === "trending") {
+    list = APPS.filter(a => a.trending);
+    if (list.length < 30) list = APPS;
+    title = t("trending");
+  } else if (catId === "latest") {
+    list = APPS.filter(a => a.icon && /[a-zA-Z\u0600-\u06FF]/.test(a.n));
+    title = t("latest");
+  } else if (catId !== "all") {
+    const c = CATEGORIES.find(x => x.id === catId);
+    list = APPS.filter(a => a.cat === catId);
+    title = c ? `${c.name} (${list.length})` : "التطبيقات";
+  } else {
+    title = customTitle || `كل التطبيقات (${APPS.length})`;
+  }
+
+  if (!list.length) {
+    pushSubpage("list", title, `<p style="text-align:center;color:var(--muted);margin-top:40px">لا توجد تطبيقات في هذا القسم حالياً</p>`);
+    return;
+  }
+  pushSubpage("list", title, `<div id="catListBody"></div><div id="catSentinel" style="height:24px"></div>`);
+  const body = $("#catListBody"), sent = $("#catSentinel");
+  let idx = 0;
+  const loadMore = () => {
+    if (idx >= list.length) return;
+    body.insertAdjacentHTML("beforeend", list.slice(idx, idx + 35).map(rowHTML).join(""));
+    idx += 35;
+  };
+  loadMore();
+  const io = new IntersectionObserver(es => {
+    if (es.some(e => e.isIntersecting)) loadMore();
+  }, { root: $("#sub-list"), rootMargin: "420px" });
+  io.observe(sent);
+}
+
+function openProfile() {
+  const realUdid = ME?.udid || localStorage.rx_udid || "";
+  const udid = realUdid || "—";
+  const name = ME?.model || localStorage.rx_model || "غير مربوط";
+  const certTxt = ME?.cert
+    ? `تنتهي في ${esc(ME.cert.expires || "قريباً")}`
+    : "لا توجد شهادة مضافة";
+  pushSubpage("profile", "", `
+    <div class="page-h1" style="margin-top:0"><span>${t("profile")}</span></div>
+    <div class="user-split">
+      <div class="user-split-top">
+        <div class="meta">
+          <b>${esc(name)}</b>
+          <small>${esc(udid)}</small>
+        </div>
+        <div class="user-split-av"><img src="${LOGO_DATA}" alt=""></div>
+      </div>
+      <div class="user-split-bot">
+        <div>
+          <b>${MYAPPS.length}</b>
+          <span class="lbl">${t("balance")}</span>
+        </div>
+        <span class="ch">‹</span>
+      </div>
+    </div>
+
+    <div class="cert-banner">
+      <div class="cert-badge-ico">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 2.2 3.2-.4 1 3.1 2.9 1.5-.8 3.2.8 3.2-2.9 1.5-1 3.1-3.2-.4L12 22l-2.4-2.2-3.2.4-1-3.1-2.9-1.5.8-3.2-.8-3.2 2.9-1.5 1-3.1 3.2.4L12 2z" stroke-width="1.6"/><path d="M9 12l2 2 4-4" stroke-width="2"/></svg>
+      </div>
+      <div class="mid">
+        <b>${t("your_cert")}</b>
+        <small>${certTxt}</small>
+      </div>
+      <button class="dl-btn" id="openSubPageBtn">${realUdid ? t("manage") : "إدارة"}</button>
+    </div>
+
+    <div class="list-sec-lbl">${t("main_actions")}</div>
+    <div class="sep-list">
+      <button class="li-card" id="openSubPageBtn2">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.8 3.1-6 7-6s7 2.2 7 6"/></svg></span>
+        <span class="lbl">${t("my_profile")}</span>
+        <span class="arr">‹</span>
+      </button>
+      <button class="li-card" id="openLangBtn">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+        <span class="lbl">${t("language")}</span>
+        <span class="val">${LANG === "ar" ? "عربي" : (LANG === "ru" ? "Русский" : "English")}</span>
+        <span class="arr">‹</span>
+      </button>
+      <button class="li-card" id="openSignModeBtn">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <span class="lbl">${t("sign_mode")}</span>
+        <span class="val">${SIGN_MODE === "local" ? "محلي" : "سيرفر"}</span>
+        <span class="arr">‹</span>
+      </button>
+    </div>
+
+    <div class="list-sec-lbl">${t("support")}</div>
+    <div class="sep-list">
+      <button class="li-card" onclick="toast('مركز المساعدة: تواصل معنا عبر Telegram @kkgky')">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.2 1-1.2 1.8"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span>
+        <span class="lbl">${t("help_center")}</span>
+        <span class="arr">‹</span>
+      </button>
+      <button class="li-card" onclick="toast('تم فتح نموذج الإبلاغ عن مشكلة')">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5M12 17h.01"/></svg></span>
+        <span class="lbl">${t("report_issue")}</span>
+        <span class="arr">‹</span>
+      </button>
+      <button class="li-card" onclick="toast('ReaxiStore v2.2.0 — 5,781 تطبيق · 33 مصدر')">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+        <span class="lbl">${t("about_us")}</span>
+        <span class="arr">‹</span>
+      </button>
+    </div>
+
+    <div class="storage-card">
+      <div class="st-row">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></span>
+        <span class="k">التطبيقات المدمجة</span>
+        <span class="v" id="stAppsCount">${APPS.length} تطبيق</span>
+      </div>
+      <div class="st-row">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+        <span class="k">المصادر النشطة</span>
+        <span class="v" id="stSrcCount">${SOURCES.length} مصدر</span>
+      </div>
+      <div class="st-row">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span>
+        <span class="k">مكتبة تطبيقاتي</span>
+        <span class="v" id="stMyCount">${MYAPPS.length} تطبيق</span>
+      </div>
+      <button class="btn-danger-soft" id="clearCacheBtn">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg>
+        <span>مسح الكاش</span>
+      </button>
+    </div>
+
+    <div class="brand-footer">
+      <img src="${LOGO_DATA}" alt="ReaxiStore">
+      <div>Powered by <b>ReaxiStore</b></div>
+      <div style="margin-top:3px">الإصدار 2.2.0 · Auto-Sync</div>
+    </div>
+  `);
+}
+
+function openSubscription() {
+  const realUdid = ME?.udid || localStorage.rx_udid || "";
+  const model = ME?.model || localStorage.rx_model || "غير مربوط";
+  const isSub = !!ME?.subscribed;
+  const days = ME?.sub_days ?? "—";
+  const editBtn = `<button class="circle-btn" id="openSignModeBtn2" aria-label="تعديل"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button>`;
+  pushSubpage("sub", "", `
+    <div class="page-h1" style="margin-top:0"><span>${t("subscription")}</span></div>
+    <div class="sub-user-card">
+      <div style="text-align:start">
+        <b>${esc(model)}</b>
+        <small>${esc(realUdid ? realUdid.slice(0, 12) : "—")}</small>
+      </div>
+      <div class="user-split-av"><img src="${LOGO_DATA}" alt=""></div>
+    </div>
+
+    <div class="list-sec-lbl">${t("current_plan")}</div>
+    <div class="vip-card">
+      <div style="text-align:start">
+        <b>${isSub ? "مفعّل" : "غير مفعّل"}</b>
+        <small>${isSub ? `تنتهي في ${days} يوم` : "لا يوجد اشتراك أو شهادة مربوطة حالياً"}</small>
+      </div>
+      <div class="vip-crown"><svg viewBox="0 0 24 24"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 18zm1 2h16v1.5H4V20z"/></svg></div>
+    </div>
+
+    <div class="list-sec-lbl">${t("my_device")}</div>
+    <div class="device-card">
+      <div class="d-info">
+        <b>${esc(realUdid ? model : "لا يوجد جهاز مربوط")}</b>
+        <code>UDID: ${esc(realUdid || "غير مربوط")}</code>
+        <code>السيرفر: ${esc(SERVER.replace(/^https?:\/\//,""))}</code>
+        <code>الشهادة: ${ME?.cert ? "مضافة" : "غير مضافة"}</code>
+      </div>
+      <div class="phone-mock">
+        <svg viewBox="0 0 64 122">
+          <defs>
+            <radialGradient id="ipBg" cx="50%" cy="32%" r="60%">
+              <stop offset="0%" stop-color="#e8f6ff"/>
+              <stop offset="55%" stop-color="#7c8f9e"/>
+              <stop offset="100%" stop-color="#1d242b"/>
+            </radialGradient>
+            <radialGradient id="ipBg2" cx="50%" cy="72%" r="55%">
+              <stop offset="0%" stop-color="#d8eefc"/>
+              <stop offset="60%" stop-color="#5d6f7e"/>
+              <stop offset="100%" stop-color="#14191f"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="122" fill="#0d1115"/>
+          <ellipse cx="32" cy="34" rx="28" ry="30" fill="url(#ipBg)" opacity=".92"/>
+          <ellipse cx="32" cy="86" rx="28" ry="30" fill="url(#ipBg2)" opacity=".88"/>
+          <rect x="21" y="6" width="22" height="5" rx="2.5" fill="#000"/>
+        </svg>
+      </div>
+    </div>
+
+    <button class="btn-white" id="uploadCertSheetBtn">
+      <svg viewBox="0 0 24 24" style="width:22px;height:22px;stroke:#111;stroke-width:2.2"><rect x="4" y="4" width="16" height="16" rx="4" fill="#111" stroke="none"/><path d="M12 8v7M9 12.5l3 3 3-3" stroke="#fff" stroke-width="2"/></svg>
+      <span>${ME?.cert ? t("dl_cert") : "استيراد شهادة / ربط جهاز"}</span>
+    </button>
+  `, editBtn);
+}
+
+function openSignModeSheet() {
+  openSheet(`
+    <h3>وضع التوقيع والتثبيت (Hybrid)</h3>
+    <p>اختر التوقيع السريع عبر السيرفر أو التوقيع المحلي بالشهادة الخاصة بك.</p>
+    <div class="seg">
+      <button class="${SIGN_MODE === "server" ? "on" : ""}" data-set-mode="server">سيرفر (${esc(SERVER.replace(/^https?:\/\//,""))})</button>
+      <button class="${SIGN_MODE === "local" ? "on" : ""}" data-set-mode="local">محلي (zsign)</button>
+    </div>
+    ${SIGN_MODE === "server" ? `
+      <input class="inp" id="serverUrlInp" dir="ltr" value="${esc(SERVER)}" placeholder="https://reaxi-ipa.cyou">
+      <div class="mini-row">
+        <button class="btn-soft" style="flex:1" id="saveServerBtn">حفظ الرابط</button>
+        <button class="btn-soft" style="flex:1" id="testServerBtn">اختبار</button>
+      </div>
+      <div class="mini-row">
+        <button class="btn-primary" style="flex:1;height:46px" id="pairBtn">ربط الجهاز (كود)</button>
+        <button class="btn-soft" id="resetServerBtn">الافتراضي</button>
+      </div>
+    ` : `
+      <button class="btn-primary" id="importCertLocalBtn">استيراد .p12 + .mobileprovision</button>
+    `}
+  `);
+}
+
+function openLanguageSheet() {
+  openSheet(`
+    <h3 style="text-align:center">${t("language")}</h3>
+    <p style="text-align:center">اختر لغتك المفضلة</p>
+    <button class="lang-btn ${LANG === "en" ? "on" : ""}" data-lang="en">🇬🇧 English</button>
+    <button class="lang-btn ${LANG === "ru" ? "on" : ""}" data-lang="ru">🇷🇺 Русский</button>
+    <button class="lang-btn ${LANG === "ar" ? "on" : ""}" data-lang="ar">🇸🇦 عربي</button>
+  `);
+}
+
+function openCertImportSheet() {
+  openSheet(`
+    <h3>استيراد / تحديث الشهادة</h3>
+    <p>اختر ملف <b>.p12</b> وملف <b>.mobileprovision</b> وأدخل كلمة مرور الشهادة.</p>
+    <button class="btn-soft" style="width:100%;margin-bottom:8px" id="pickP12Btn">اختيار ملف .p12</button>
+    <button class="btn-soft" style="width:100%;margin-bottom:10px" id="pickMpBtn">اختيار ملف .mobileprovision</button>
+    <input class="inp" id="certPwInp" type="password" placeholder="كلمة مرور الشهادة (.p12)">
+    <button class="btn-primary" id="saveCertNowBtn">حفظ الشهادة وتفعيل التوقيع</button>
+  `);
+}
+
+let _poll = null;
+function openInstallSheet(app) {
+  const modeTxt = SIGN_MODE === "local" ? "محلي داخل الجهاز (zsign)" : `السيرفر (${SERVER.replace(/^https?:\/\//, "")})`;
+  openSheet(`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      ${appImg(app, "row-ico")}
+      <div style="flex:1;min-width:0;text-align:start">
+        <h3 style="margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(app.n)}</h3>
+        <div style="font-size:13px;color:var(--muted);direction:ltr;text-align:start">v${esc(app.v)} · ${esc(app.s)}</div>
+      </div>
+    </div>
+    <p id="instStatus">وضع التوقيع النشط: <b>${esc(modeTxt)}</b></p>
+    <div class="prog" id="instProgWrap" style="display:none"><i id="instBar"></i></div>
+    <div id="instActs">
+      <button class="btn-primary" id="startDirectInstall">تثبيت مباشر الآن</button>
+      <div class="mini-row" style="margin-top:10px">
+        <button class="btn-soft" style="flex:1" id="switchModeQuickBtn">تبديل لوضع ${SIGN_MODE === "local" ? "السيرفر" : "المحلي"}</button>
+        ${app.ipa ? `<a class="btn-soft" style="flex:1;text-decoration:none" href="${esc(app.ipa)}">تنزيل IPA</a>` : ""}
+      </div>
+    </div>
+  `);
+  $("#startDirectInstall").onclick = () => runDirectSign(app);
+  $("#switchModeQuickBtn").onclick = () => {
+    SIGN_MODE = SIGN_MODE === "local" ? "server" : "local";
+    localStorage.rx_mode = SIGN_MODE;
+    openInstallSheet(app);
+  };
+}
+
+async function runDirectSign(app) {
+  clearInterval(_poll);
+  $("#instProgWrap").style.display = "block";
+  $("#instActs").innerHTML = "";
+  const setProgress = (pct, msg) => {
+    const b = $("#instBar"), s = $("#instStatus");
+    if (b) b.style.width = pct + "%";
+    if (s) s.textContent = msg;
+  };
+  if (SIGN_MODE === "local") {
+    if (hasNativeBridge()) {
+      setProgress(15, "جاري بدء التوقيع المحلي عبر zsign…");
+      window.webkit.messageHandlers.reaxiSigner.postMessage({ action: "signLocal", app });
+      return;
+    }
+    setProgress(0, "التوقيع المحلي يعمل داخل تطبيق ReaxiStore على الآيفون فقط.");
+    $("#instActs").innerHTML = `<button class="btn-primary" id="fallbackToServerBtn">التوقيع عبر السيرفر الآن</button>`;
+    $("#fallbackToServerBtn").onclick = () => { SIGN_MODE = "server"; localStorage.rx_mode = "server"; runDirectSign(app); };
+    return;
+  }
+  if (!localStorage.rx_t) {
+    setProgress(0, "اربط جهازك بالسيرفر أولاً لتوقيع التطبيق وتثبيته مباشرة.");
+    $("#instActs").innerHTML = `
+      <button class="btn-primary" id="goPairNowBtn">ربط الجهاز بالسيرفر</button>
+      ${app.ipa ? `<a class="btn-soft" style="width:100%;margin-top:8px;text-decoration:none" href="${esc(app.ipa)}">تنزيل ملف IPA مباشر</a>` : ""}
+    `;
+    $("#goPairNowBtn").onclick = () => { closeSheet(); openPairSheet(); };
+    return;
+  }
+  setProgress(12, "جاري إرسال طلب التوقيع إلى " + SERVER + "…");
+  try {
+    const r = await fetch(SERVER + "/api/sign", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ t: localStorage.rx_t, url: app.ipa || "", app_id: app.user_app_id || "", name: app.n, icon: app.icon || "", bundle_id: app.bundle || "" })
+    });
+    const j = await r.json();
+    if (!j.ok) { setProgress(0, j.error || "تعذر بدء التوقيع"); $("#instActs").innerHTML = `<button class="btn-soft" style="width:100%" onclick="closeSheet()">إغلاق</button>`; return; }
+    const jid = j.job;
+    _poll = setInterval(async () => {
+      try {
+        const sr = await fetch(SERVER + "/api/sign/status?job=" + encodeURIComponent(jid));
+        const sj = await sr.json();
+        if (!sj.ok) return;
+        setProgress(sj.status === "signing" ? 88 : (sj.progress || 25), sj.msg || "جاري التوقيع…");
+        if (sj.status === "ready") {
+          clearInterval(_poll);
+          setProgress(100, "تم التوقيع! جاري إرسال أمر التثبيت لنظام iOS…");
+          $("#instActs").innerHTML = `<a class="btn-primary" href="${esc(sj.itms_url)}">تثبيت على الشاشة الرئيسية</a><a class="btn-soft" style="width:100%;margin-top:8px;text-decoration:none" href="${esc(sj.download_url)}">تنزيل الملف الموقّع (IPA)</a>`;
+          location.href = sj.itms_url;
+        } else if (sj.status === "error") {
+          clearInterval(_poll); setProgress(0, sj.error || "فشل التوقيع");
+          $("#instActs").innerHTML = `<button class="btn-soft" style="width:100%" onclick="closeSheet()">إغلاق</button>`;
+        }
+      } catch (_) {}
+    }, 1200);
+  } catch (_) {
+    setProgress(0, "تعذر الاتصال بالسيرفر: " + SERVER);
+    $("#instActs").innerHTML = `<button class="btn-soft" style="width:100%" onclick="closeSheet()">إغلاق</button>`;
+  }
+}
+
+function openPairSheet() {
+  openSheet(`
+    <h3>ربط الجهاز بالسيرفر</h3>
+    <p>أدخل رمز الربط الظاهر في صفحة تثبيت ملف التعريف على <b>${esc(SERVER)}</b>.</p>
+    <input class="inp" id="pairCodeInp" placeholder="رمز الربط" inputmode="numeric">
+    <button class="btn-primary" id="doPairBtn">ربط الآن</button>
+  `);
+  $("#doPairBtn").onclick = async () => {
+    const code = $("#pairCodeInp").value.trim();
+    if (!code) return toast("أدخل رمز الربط");
+    try {
+      const r = await fetch(SERVER + "/api/pair?code=" + encodeURIComponent(code));
+      const j = await r.json();
+      if (!j.ok) return toast(j.error || "الرمز غير صحيح");
+      localStorage.rx_t = j.token;
+      await loadMe();
+      closeSheet(); openProfile();
+      toast("تم ربط الجهاز بالسيرفر ✓");
+    } catch (_) { toast("تعذر الاتصال بالسيرفر"); }
+  };
+}
+
+function openAddLibrarySheet() {
+  openSheet(`
+    <h3>إضافة إلى المكتبة</h3>
+    <p>أضف رابط مصدر JSON (AltStore / ESign / Feather) أو استورد ملف <b>.IPA</b> مباشرة.</p>
+    <input class="inp" id="newSrcUrl" dir="ltr" placeholder="https://example.com/apps.json">
+    <button class="btn-primary" id="saveSrcBtn">إضافة المصدر</button>
+    <button class="btn-soft" style="width:100%;margin-top:10px" id="importIpaNowBtn">استيراد ملف IPA محلي</button>
+  `);
+  $("#saveSrcBtn").onclick = async () => {
+    const u = $("#newSrcUrl").value.trim();
+    if (!u.startsWith("http")) return toast("أدخل رابطاً صالحاً");
+    SOURCES.unshift({ id: "custom-" + Date.now(), name: u.replace(/^https?:\/\//, "").split("/")[0], url: u, count: 0, subtitle: "مصدر مخصص", color: "#e84c24" });
+    closeSheet(); renderSources(); toast("تمت إضافة المصدر ✓");
+  };
+  $("#importIpaNowBtn").onclick = () => { closeSheet(); $("#fileIpa").click(); };
+}
+
+window.__reaxiNativeProgress = (pct, msg) => {
+  const b = $("#instBar"), s = $("#instStatus");
+  if (b) b.style.width = pct + "%";
+  if (s) s.textContent = msg;
+};
+window.__reaxiNativeDone = (ok, payload) => {
+  if (ok && payload?.itms_url) {
+    window.__reaxiNativeProgress(100, "تم التوقيع محلياً! جاري فتح التثبيت…");
+    $("#instActs").innerHTML = `<a class="btn-primary" href="${esc(payload.itms_url)}">تثبيت على الشاشة الرئيسية</a>`;
+    location.href = payload.itms_url;
+  } else {
+    window.__reaxiNativeProgress(0, payload?.error || "تعذر التوقيع المحلي");
+    $("#instActs").innerHTML = `<button class="btn-soft" style="width:100%" onclick="closeSheet()">إغلاق</button>`;
+  }
+};
+
+async function loadMe() {
+  if (!localStorage.rx_t) return false;
+  try {
+    const r = await fetch(SERVER + "/api/me?t=" + encodeURIComponent(localStorage.rx_t));
+    const j = await r.json();
+    if (j.ok) { ME = j; return true; }
+  } catch (_) {}
+  return false;
+}
+
+async function testServerConnection() {
+  try {
+    const r = await fetch(SERVER + "/api/ping");
+    const j = await r.json();
+    toast(j.ok ? `متصل بـ ${SERVER} ✓` : "استجابة غير متوقعة من السيرفر");
+  } catch (_) { toast("تعذر الوصول إلى " + SERVER); }
+}
+
+const AUTO_FEEDS = [
+  {
+    "name": "SideStore Team Picks",
+    "url": "https://community-apps.sidestore.io/sidecommunity.json"
+  },
+  {
+    "name": "Aidoku Source",
+    "url": "https://aidoku.app/altstore.json"
+  },
+  {
+    "name": "Alan's Gigantic Repo",
+    "url": "https://alts.nu/repo.json"
+  },
+  {
+    "name": "AltStore",
+    "url": "https://cdn.altstore.io/file/altstore/apps.json"
+  },
+  {
+    "name": "crystall1ne.dev",
+    "url": "https://crystall1ne.dev/source.json"
+  },
+  {
+    "name": "Flycast-iOS26",
+    "url": "https://raw.githubusercontent.com/flyinghead/flycast/master/altstore.json"
+  },
+  {
+    "name": "iTorrent Source",
+    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json"
+  },
+  {
+    "name": "OatmealDome's AltStore",
+    "url": "https://altstore.oatmealdome.me"
+  },
+  {
+    "name": "Manic EMU",
+    "url": "https://manicemu.site/altstore/source.json"
+  },
+  {
+    "name": "FastSign",
+    "url": "https://fastsign.dev/repo.json"
+  },
+  {
+    "name": "AppTesters",
+    "url": "https://repository.apptesters.org"
+  },
+  {
+    "name": "ReaxiStore Official",
+    "url": "https://ikiraplus.pages.dev/IPA-AR.json"
+  },
+  {
+    "name": "TrollStore IPAs",
+    "url": "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/apps_esign.json"
+  },
+  {
+    "name": "NabzClan",
+    "url": "https://appstore.nabzclan.vip/repos/altstore.php"
+  },
+  {
+    "name": "CyPwn IPA Library",
+    "url": "https://ipa.cypwn.xyz/cypwn.json"
+  },
+  {
+    "name": "CyPwn TrollStore",
+    "url": "https://ipa.cypwn.xyz/cypwn_ts.json"
+  },
+  {
+    "name": "QuantumSource",
+    "url": "https://quarksources.github.io/quantumsource.json"
+  },
+  {
+    "name": "WuXu Complete",
+    "url": "https://wuxu1.github.io/wuxu-complete.json"
+  },
+  {
+    "name": "WuXu Complete Plus",
+    "url": "https://wuxu1.github.io/wuxu-complete-plus.json"
+  },
+  {
+    "name": "QuantumSource++",
+    "url": "https://quarksources.github.io/quantumsource++.json"
+  },
+  {
+    "name": "AltStoreRus",
+    "url": "https://raw.githubusercontent.com/vizunchik/AltStoreRus/master/apps.json"
+  },
+  {
+    "name": "DriftyWinds",
+    "url": "https://driftywinds.github.io/AltStore/apps.json"
+  },
+  {
+    "name": "RipeStore",
+    "url": "https://raw.githubusercontent.com/RipeStore/repos/main/RipeStore.json"
+  },
+  {
+    "name": "RandomBlock1",
+    "url": "https://randomblock1.com/altstore/apps.json"
+  },
+  {
+    "name": "dvntm0 Repo",
+    "url": "https://raw.githubusercontent.com/dvntm0/AltStore/refs/heads/main/repo.json"
+  },
+  {
+    "name": "AltStore Apps",
+    "url": "https://apps.altstore.io"
+  },
+  {
+    "name": "Fouad Raheb",
+    "url": "https://altstore.fouadraheb.com"
+  },
+  {
+    "name": "Asjrx Source",
+    "url": "https://asjrx.github.io/source.json"
+  },
+  {
+    "name": "Provenance Emulator",
+    "url": "https://provenance-emu.com/apps.json"
+  },
+  {
+    "name": "UTM Virtual Machines",
+    "url": "https://alt.getutm.app"
+  },
+  {
+    "name": "Arichornlover",
+    "url": "https://raw.githubusercontent.com/arichornlover/arichornlover.github.io/main/apps.json"
+  },
+  {
+    "name": "YTLitePlus",
+    "url": "https://raw.githubusercontent.com/YTLitePlus/YTLitePlus-Altstore/main/apps.json"
+  },
+  {
+    "name": "iSH Linux",
+    "url": "https://raw.githubusercontent.com/RipeStore/repos/main/ish.json"
+  }
+];
+const OTA_MANIFEST_URL = "https://raw.githubusercontent.com/Hskdbdmj/ReaxiStore/main/manifest.json";
+
+const __nativeFeedWaiters = new Map();
+let __nativeFeedSeq = 0;
+window.__reaxiFeedResult = (reqId, ok, text) => {
+  const w = __nativeFeedWaiters.get(reqId);
+  if (!w) return;
+  __nativeFeedWaiters.delete(reqId);
+  if (ok && text) w.resolve(text);
+  else w.reject(new Error("native fetch failed"));
+};
+
+function smartFetchJSON(url) {
+  if (hasNativeBridge()) {
+    return new Promise((resolve, reject) => {
+      const id = "f_" + (++__nativeFeedSeq);
+      const timer = setTimeout(() => {
+        if (__nativeFeedWaiters.has(id)) {
+          __nativeFeedWaiters.delete(id);
+          reject(new Error("timeout"));
+        }
+      }, 18000);
+      __nativeFeedWaiters.set(id, {
+        resolve: txt => { clearTimeout(timer); try { resolve(JSON.parse(txt)); } catch (e) { reject(e); } },
+        reject: err => { clearTimeout(timer); reject(err); }
+      });
+      try {
+        window.webkit.messageHandlers.reaxiSigner.postMessage({ action: "fetchFeed", id, url });
+      } catch (e) {
+        clearTimeout(timer); __nativeFeedWaiters.delete(id); reject(e);
+      }
+    });
+  }
+  return fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("http " + r.status); return r.json(); });
+}
+
+const rxIDB = (mode, key, val) => new Promise((res, rej) => {
+  const req = indexedDB.open("reaxi_auto_db", 1);
+  req.onupgradeneeded = () => req.result.createObjectStore("kv");
+  req.onerror = () => rej(req.error);
+  req.onsuccess = () => {
+    const st = req.result.transaction("kv", mode === "get" ? "readonly" : "readwrite").objectStore("kv");
+    const op = mode === "get" ? st.get(key) : st.put(val, key);
+    op.onsuccess = () => res(op.result);
+    op.onerror = () => rej(op.error);
+  };
+});
+
+function compareVer(a, b) {
+  const pa = String(a || "0").split(/[^\d]+/).filter(Boolean).map(Number);
+  const pb = String(b || "0").split(/[^\d]+/).filter(Boolean).map(Number);
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const da = pa[i] || 0, db = pb[i] || 0;
+    if (da > db) return 1;
+    if (da < db) return -1;
+  }
+  return 0;
+}
+
+function mergeLatestApps(current, incoming) {
+  const map = new Map();
+  for (const a of current) {
+    const k = (a.bundle || a.n || "").toLowerCase().trim();
+    if (k) map.set(k, a);
+  }
+  for (const raw of incoming) {
+    const a = raw.n ? raw : normalizeApp(raw, map.size);
+    const k = (a.bundle || a.n || "").toLowerCase().trim();
+    if (!k) continue;
+    const prev = map.get(k);
+    if (!prev || compareVer(a.v, prev.v) > 0 || (!prev.icon && a.icon) || (!prev.ipa && a.ipa)) {
+      map.set(k, prev ? { ...prev, ...a, cat: prev.cat || a.cat, featured: prev.featured || a.featured, trending: prev.trending || a.trending, verified: prev.verified || a.verified } : a);
+    }
+  }
+  return Array.from(map.values());
+}
+
+// Instant 0ms offline hydration from bundled curated apps_data.js
+if (Array.isArray(window.__REAXI_APPS__) && window.__REAXI_APPS__.length) {
+  APPS = window.__REAXI_APPS__.map((x, i) => normalizeApp(x, i));
+}
+
+window.__reaxiCatalogUpdated = () => { silentAutoSync(true); };
+
+function refreshActiveViews() {
+  if ($("#view-home")?.classList.contains("on")) renderHome();
+  if ($("#view-explore")?.classList.contains("on")) renderExplore();
+  if ($("#view-sources")?.classList.contains("on")) renderSources();
+  if ($("#stAppsCount")) $("#stAppsCount").textContent = APPS.length + " تطبيق";
+  if ($("#stSrcCount")) $("#stSrcCount").textContent = SOURCES.length + " مصدر";
+  if ($("#stMyCount")) $("#stMyCount").textContent = MYAPPS.length + " تطبيق";
+}
+
+let __syncInFlight = false;
+async function silentAutoSync(skipNativeOTA = false) {
+  if (__syncInFlight) return;
+  __syncInFlight = true;
+  try {
+    if (!skipNativeOTA && hasNativeBridge()) {
+      try { window.webkit.messageHandlers.reaxiSigner.postMessage({ action: "checkOTA", manifestUrl: OTA_MANIFEST_URL }); } catch (_) {}
+    }
+    for (const url of ["apps.json", "https://raw.githubusercontent.com/Hskdbdmj/ReaxiStore/main/ReaxiStore/apps.json", SERVER + "/apps.json"]) {
+      try {
+        const aj = await smartFetchJSON(url);
+        const arr = Array.isArray(aj) ? aj : (aj.apps || []);
+        if (arr.length) {
+          APPS = mergeLatestApps(APPS, arr);
+          refreshActiveViews();
+          break;
+        }
+      } catch (_) {}
+    }
+    const BATCH = 6;
+    let incoming = [];
+    for (let i = 0; i < AUTO_FEEDS.length; i += BATCH) {
+      const slice = AUTO_FEEDS.slice(i, i + BATCH);
+      const results = await Promise.allSettled(
+        slice.map(async f => {
+          const data = await smartFetchJSON(f.url);
+          const arr = Array.isArray(data) ? data : (data.apps || []);
+          return arr.filter(x => x && (x.name || x.n)).map((x, idx) => normalizeApp(x, idx));
+        })
+      );
+      for (const res of results) {
+        if (res.status === "fulfilled" && res.value.length) incoming = incoming.concat(res.value);
+      }
+    }
+    if (incoming.length) {
+      APPS = mergeLatestApps(APPS, incoming);
+      try { await rxIDB("put", "apps", APPS); } catch (_) {}
+      localStorage.rx_last_sync = String(Date.now());
+      refreshActiveViews();
+    }
+  } finally {
+    __syncInFlight = false;
+  }
+}
+
+// Show center header title smoothly on scroll
+$$(".view").forEach(v => {
+  v.addEventListener("scroll", () => {
+    if (v.classList.contains("on")) {
+      $("#topCenterTitle").classList.toggle("show", v.scrollTop > 36);
+    }
+  }, { passive: true });
+});
+
+// Wire real file pickers (.ipa / .p12 / .mobileprovision)
+$("#fileIpa")?.addEventListener("change", e => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const cleanName = f.name.replace(/\.ipa$/i, "");
+  MYAPPS.unshift({
+    id: "local-" + Date.now(),
+    n: cleanName,
+    v: "1.0",
+    s: formatSizeText(f.size),
+    cat: "tools",
+    bundle: "",
+    icon: "",
+    ipa: "",
+    col: appGrad(cleanName),
+    verified: false,
+    trending: false,
+    featured: false,
+    sub: "ملف IPA محلي",
+    src: "Local"
+  });
+  refreshActiveViews();
+  toast("تمت إضافة " + cleanName + " إلى تطبيقاتي");
+  e.target.value = "";
+});
+$("#fileP12")?.addEventListener("change", e => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const b = $("#pickP12Btn");
+  if (b) b.textContent = "تم اختيار: " + f.name;
+  toast("تم اختيار ملف الشهادة: " + f.name);
+});
+$("#fileMp")?.addEventListener("change", e => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const b = $("#pickMpBtn");
+  if (b) b.textContent = "تم اختيار: " + f.name;
+  toast("تم اختيار ملف التعريف: " + f.name);
+});
+
+// Global Click Delegation
+document.addEventListener("click", async e => {
+  const el = e.target;
+  if (el.id === "sheetBg") { closeSheet(); return; }
+  if (el.dataset.delRecent !== undefined) {
+    e.stopPropagation();
+    RECENT_SEARCHES.splice(Number(el.dataset.delRecent), 1);
+    localStorage.rx_recent = JSON.stringify(RECENT_SEARCHES);
+    renderSearchContent($("#searchInput") ? $("#searchInput").value : "");
+    return;
+  }
+  const btn = el.closest("button, [data-install], [data-open-src], [data-recent-q]");
+  if (!btn) return;
+
+  if (btn.dataset.tab) return switchTab(btn.dataset.tab);
+  if (btn.id === "openProfileBtn") return openProfile();
+  if (btn.id === "openNotifBtn") return pushSubpage("notif", "الإشعارات", APPS.filter(a => a.trending).slice(0, 12).map(rowHTML).join(""));
+  if (btn.id === "openSubPageBtn" || btn.id === "openSubPageBtn2") return openSubscription();
+  if (btn.id === "openLangBtn") return openLanguageSheet();
+  if (btn.id === "openSignModeBtn" || btn.id === "openSignModeBtn2") return openSignModeSheet();
+  if (btn.id === "uploadCertSheetBtn" || btn.id === "importCertLocalBtn") return openCertImportSheet();
+  if (btn.id === "addLibraryBtn") return openAddLibrarySheet();
+  if (btn.id === "clearRecentsBtn") { RECENT_SEARCHES = []; localStorage.rx_recent = "[]"; renderSearchContent(""); return; }
+  if (btn.dataset.recentQ) { renderSearch(btn.dataset.recentQ); return; }
+  if (btn.id === "openMyAppsBtn") return pushSubpage("myapps", t("my_apps"), MYAPPS.length ? MYAPPS.map(rowHTML).join("") : `<p style="text-align:center;color:var(--muted);margin-top:40px">لا توجد تطبيقات مستوردة بعد</p><button class="btn-primary" style="margin-top:16px" onclick="$('#fileIpa').click()">استيراد ملف IPA</button>`);
+  if (btn.id === "clearCacheBtn") {
+    try { localStorage.removeItem("rx_last_sync"); } catch (_) {}
+    try { indexedDB.deleteDatabase("reaxi_auto_db"); } catch (_) {}
+    toast("تم مسح الكاش بنجاح ✓");
+    return;
+  }
+  if (btn.id === "saveServerBtn") {
+    const v = $("#serverUrlInp").value.trim().replace(/\/$/, "");
+    if (!v.startsWith("https://")) return toast("يجب أن يبدأ الرابط بـ https://");
+    SERVER = v; localStorage.rx_server = v; toast("تم حفظ رابط السيرفر ✓"); closeSheet(); return;
+  }
+  if (btn.id === "resetServerBtn") { SERVER = DEFAULT_SERVER; localStorage.rx_server = DEFAULT_SERVER; $("#serverUrlInp").value = DEFAULT_SERVER; toast("تمت إعادة الضبط الافتراضي"); return; }
+  if (btn.id === "testServerBtn") return testServerConnection();
+  if (btn.id === "pairBtn") return openPairSheet();
+  if (btn.id === "pickP12Btn") return $("#fileP12").click();
+  if (btn.id === "pickMpBtn") return $("#fileMp").click();
+  if (btn.id === "saveCertNowBtn") { toast("تم تجهيز الشهادة للتوقيع ✓"); closeSheet(); return; }
+
+  if (btn.dataset.setMode) {
+    SIGN_MODE = btn.dataset.setMode; localStorage.rx_mode = SIGN_MODE;
+    openSignModeSheet();
+    toast(SIGN_MODE === "local" ? "تم التبديل للتوقيع المحلي (zsign)" : "تم التبديل للتوقيع عبر السيرفر");
+    return;
+  }
+  if (btn.dataset.lang) {
+    LANG = btn.dataset.lang; localStorage.rx_lang = LANG;
+    applyLangLabels(); closeSheet(); renderHome(); renderExplore(); renderSources();
+    if ($("#sub-profile")) openProfile();
+    toast("تم تغيير اللغة ✓");
+    return;
+  }
+  if (btn.dataset.closeSub) {
+    const s = $("#sub-" + btn.dataset.closeSub);
+    if (s) { s.classList.remove("on"); setTimeout(() => s.remove(), 340); }
+    return;
+  }
+  if (btn.dataset.cat) return openCategory(btn.dataset.cat);
+  if (btn.dataset.seeall) return openCategory(btn.dataset.seeall);
+  if (btn.dataset.install) {
+    const app = APPS.find(a => a.id === btn.dataset.install) || MYAPPS.find(a => a.id === btn.dataset.install);
+    if (app) openInstallSheet(app);
+    return;
+  }
+  if (btn.dataset.openSrc) {
+    const src = SOURCES.find(s => s.id === btn.dataset.openSrc);
+    if (src) {
+      const matched = APPS.filter(a => (a.src || "").toLowerCase().includes((src.name || "").split(" ")[0].toLowerCase()));
+      openCategory("all", src.name);
+      if (matched.length >= 5) {
+        const body = $("#catListBody");
+        if (body) body.innerHTML = matched.slice(0, 60).map(rowHTML).join("");
+      }
+    }
+    return;
+  }
+});
+
+// Boot + Silent Automatic Background Sync
+applyLangLabels();
+renderHome();
+requestAnimationFrame(moveNavInd);
+window.addEventListener("resize", moveNavInd);
+setTimeout(() => $("#splash").classList.add("out"), 480);
+loadMe();
+if (hasNativeBridge() || !APPS.length) {
+  silentAutoSync();
+  if (hasNativeBridge()) setInterval(silentAutoSync, 30 * 60 * 1000);
+} else {
+  setTimeout(silentAutoSync, 1500);
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") silentAutoSync();
+});
+</script>
+</body>
+</html>
