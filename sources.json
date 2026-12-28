@@ -1,5 +1,95 @@
 [
   {
+    "id": "aidoku",
+    "name": "Aidoku Source",
+    "url": "https://aidoku.app/altstore.json",
+    "count": 1,
+    "subtitle": "قراءة المانجا",
+    "color": "#e60049",
+    "icon": "",
+    "iconKey": "aidoku"
+  },
+  {
+    "id": "sidestore-picks",
+    "name": "SideStore Team Picks",
+    "url": "https://community-apps.sidestore.io/sidecommunity.json",
+    "count": 23,
+    "subtitle": "تطبيقات مختارة",
+    "color": "linear-gradient(135deg,#00c6ff,#7b2ff7)",
+    "icon": "https://sidestore.io/img/icon.png",
+    "iconKey": "sidestore"
+  },
+  {
+    "id": "alan-repo",
+    "name": "Alan's Gigantic Repo",
+    "url": "https://alts.nu/repo.json",
+    "count": 996,
+    "subtitle": "مكتبة ضخمة",
+    "color": "#132908",
+    "icon": "",
+    "iconKey": "alan"
+  },
+  {
+    "id": "altstore-official",
+    "name": "AltStore",
+    "url": "https://cdn.altstore.io/file/altstore/apps.json",
+    "count": 6,
+    "subtitle": "مصدر AltStore الرسمي",
+    "color": "#2f8f83",
+    "icon": "https://altstore.io/images/icon.png",
+    "iconKey": "altstore"
+  },
+  {
+    "id": "crystall1ne",
+    "name": "crystall1ne.dev",
+    "url": "https://crystall1ne.dev/source.json",
+    "count": 2,
+    "subtitle": "مصدر crystall1ne",
+    "color": "#2b2b30",
+    "icon": "",
+    "iconKey": "crystall1ne"
+  },
+  {
+    "id": "flycast-ios",
+    "name": "Flycast-iOS26",
+    "url": "https://raw.githubusercontent.com/flyinghead/flycast/master/altstore.json",
+    "count": 1,
+    "subtitle": "محاكي دريم كاست",
+    "color": "#12061e",
+    "icon": "",
+    "iconKey": "flycast"
+  },
+  {
+    "id": "itorrent",
+    "name": "iTorrent Source",
+    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
+    "count": 1,
+    "subtitle": "تورنت للآيفون",
+    "color": "#c9203d",
+    "icon": "",
+    "iconKey": "itorrent"
+  },
+  {
+    "id": "manic-emu",
+    "name": "Manic EMU",
+    "url": "https://manicemu.site/altstore/source.json",
+    "count": 1,
+    "subtitle": "محاكي ألعاب شامل",
+    "color": "#e5092b",
+    "icon": "",
+    "iconKey": "manic"
+  },
+  {
+    "id": "oatmealdome",
+    "name": "OatmealDome's AltStore",
+    "url": "https://altstore.oatmealdome.me",
+    "count": 2,
+    "subtitle": "محاكيات Dolphin/Play!",
+    "color": "#ffffff",
+    "icon": "",
+    "iconKey": "oatmealdome"
+  },
+  {
     "id": "fastsign",
     "name": "FastSign",
     "url": "https://fastsign.dev/repo.json",
@@ -88,14 +178,6 @@
     "count": 35
   },
   {
-    "id": "sidestore-picks",
-    "name": "SideStore Community",
-    "url": "https://community-apps.sidestore.io/sidecommunity.json",
-    "subtitle": "تطبيقات المجتمع",
-    "color": "#5e5ce6",
-    "count": 23
-  },
-  {
     "id": "altstore-rus",
     "name": "AltStoreRus",
     "url": "https://raw.githubusercontent.com/vizunchik/AltStoreRus/master/apps.json",
@@ -134,14 +216,6 @@
     "subtitle": "تطبيقات بلس محدثة",
     "color": "#ff9f0a",
     "count": 7
-  },
-  {
-    "id": "altstore-official",
-    "name": "AltStore Official",
-    "url": "https://cdn.altstore.io/file/altstore/apps.json",
-    "subtitle": "مصدر AltStore الرسمي",
-    "color": "#007aff",
-    "count": 6
   },
   {
     "id": "apps-altstore",
@@ -184,27 +258,11 @@
     "count": 2
   },
   {
-    "id": "oatmealdome",
-    "name": "OatmealDome",
-    "url": "https://altstore.oatmealdome.me",
-    "subtitle": "محاكيات Dolphin/Play!",
-    "color": "#0a84ff",
-    "count": 2
-  },
-  {
     "id": "arichorn",
     "name": "Arichornlover",
     "url": "https://raw.githubusercontent.com/arichornlover/arichornlover.github.io/main/apps.json",
     "subtitle": "يوتيوب uYouEnhanced",
     "color": "#ff3b30",
-    "count": 1
-  },
-  {
-    "id": "itorrent",
-    "name": "iTorrent",
-    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
-    "subtitle": "تورنت للآيفون",
-    "color": "#0a84ff",
     "count": 1
   },
   {
