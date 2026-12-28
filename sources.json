@@ -1,0 +1,226 @@
+[
+  {
+    "id": "fastsign",
+    "name": "FastSign",
+    "url": "https://fastsign.dev/repo.json",
+    "subtitle": "مصدر FastSign",
+    "color": "#32d74b",
+    "count": 16614
+  },
+  {
+    "id": "apptesters",
+    "name": "AppTesters",
+    "url": "https://repository.apptesters.org",
+    "subtitle": "مستودع AppTesters",
+    "color": "#e84c24",
+    "count": 10912
+  },
+  {
+    "id": "reaxi-official",
+    "name": "ReaxiStore Official",
+    "url": "https://ikiraplus.pages.dev/IPA-AR.json",
+    "subtitle": "المصدر الرسمي العربي",
+    "color": "#e84c24",
+    "count": 2456
+  },
+  {
+    "id": "swaggyp36000",
+    "name": "TrollStore IPAs",
+    "url": "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/apps_esign.json",
+    "subtitle": "مكتبة TrollStore الضخمة",
+    "color": "#ff9f0a",
+    "count": 623
+  },
+  {
+    "id": "nabzclan",
+    "name": "NabzClan",
+    "url": "https://appstore.nabzclan.vip/repos/altstore.php",
+    "subtitle": "ألعاب وتطبيقات VIP",
+    "color": "#5e5ce6",
+    "count": 340
+  },
+  {
+    "id": "cypwn",
+    "name": "CyPwn IPA Library",
+    "url": "https://ipa.cypwn.xyz/cypwn.json",
+    "subtitle": "تطبيقات وألعاب معدلة",
+    "color": "#ff375f",
+    "count": 209
+  },
+  {
+    "id": "cypwn-ts",
+    "name": "CyPwn TrollStore",
+    "url": "https://ipa.cypwn.xyz/cypwn_ts.json",
+    "subtitle": "تطبيقات TrollStore",
+    "color": "#bf5af2",
+    "count": 127
+  },
+  {
+    "id": "quantum",
+    "name": "QuantumSource",
+    "url": "https://quarksources.github.io/quantumsource.json",
+    "subtitle": "مصدر Quantum",
+    "color": "#ff453a",
+    "count": 38
+  },
+  {
+    "id": "wuxu-complete",
+    "name": "WuXu Complete",
+    "url": "https://wuxu1.github.io/wuxu-complete.json",
+    "subtitle": "مكتبة WuXu الكاملة",
+    "color": "#0a84ff",
+    "count": 37
+  },
+  {
+    "id": "wuxu-plus",
+    "name": "WuXu Complete Plus",
+    "url": "https://wuxu1.github.io/wuxu-complete-plus.json",
+    "subtitle": "تطبيقات بلس شاملة",
+    "color": "#30d158",
+    "count": 37
+  },
+  {
+    "id": "quantum-plus",
+    "name": "QuantumSource++",
+    "url": "https://quarksources.github.io/quantumsource++.json",
+    "subtitle": "مصدر Quantum بلس",
+    "color": "#ff6961",
+    "count": 35
+  },
+  {
+    "id": "sidestore-picks",
+    "name": "SideStore Community",
+    "url": "https://community-apps.sidestore.io/sidecommunity.json",
+    "subtitle": "تطبيقات المجتمع",
+    "color": "#5e5ce6",
+    "count": 23
+  },
+  {
+    "id": "altstore-rus",
+    "name": "AltStoreRus",
+    "url": "https://raw.githubusercontent.com/vizunchik/AltStoreRus/master/apps.json",
+    "subtitle": "مكتبة عالمية",
+    "color": "#64d2ff",
+    "count": 18
+  },
+  {
+    "id": "driftywinds",
+    "name": "DriftyWinds",
+    "url": "https://driftywinds.github.io/AltStore/apps.json",
+    "subtitle": "تطبيقات DriftyWinds",
+    "color": "#64d2ff",
+    "count": 10
+  },
+  {
+    "id": "ripestore",
+    "name": "RipeStore",
+    "url": "https://raw.githubusercontent.com/RipeStore/repos/main/RipeStore.json",
+    "subtitle": "متجر RipeStore",
+    "color": "#32d74b",
+    "count": 9
+  },
+  {
+    "id": "randomblock1",
+    "name": "RandomBlock1",
+    "url": "https://randomblock1.com/altstore/apps.json",
+    "subtitle": "مصدر RandomBlock1",
+    "color": "#ff9f0a",
+    "count": 8
+  },
+  {
+    "id": "dvntm0",
+    "name": "dvntm0 Repo",
+    "url": "https://raw.githubusercontent.com/dvntm0/AltStore/refs/heads/main/repo.json",
+    "subtitle": "تطبيقات بلس محدثة",
+    "color": "#ff9f0a",
+    "count": 7
+  },
+  {
+    "id": "altstore-official",
+    "name": "AltStore Official",
+    "url": "https://cdn.altstore.io/file/altstore/apps.json",
+    "subtitle": "مصدر AltStore الرسمي",
+    "color": "#007aff",
+    "count": 6
+  },
+  {
+    "id": "apps-altstore",
+    "name": "AltStore Apps",
+    "url": "https://apps.altstore.io",
+    "subtitle": "مستودع AltStore",
+    "color": "#007aff",
+    "count": 6
+  },
+  {
+    "id": "fouadraheb",
+    "name": "Fouad Raheb",
+    "url": "https://altstore.fouadraheb.com",
+    "subtitle": "واتساب وإنستغرام بلس",
+    "color": "#24c867",
+    "count": 6
+  },
+  {
+    "id": "asjrx",
+    "name": "Asjrx Source",
+    "url": "https://asjrx.github.io/source.json",
+    "subtitle": "مصدر Asjrx",
+    "color": "#bf5af2",
+    "count": 6
+  },
+  {
+    "id": "provenance",
+    "name": "Provenance Emulator",
+    "url": "https://provenance-emu.com/apps.json",
+    "subtitle": "محاكيات الألعاب",
+    "color": "#ffd60a",
+    "count": 4
+  },
+  {
+    "id": "utm-repo",
+    "name": "UTM Virtual Machines",
+    "url": "https://alt.getutm.app",
+    "subtitle": "أنظمة وهمية",
+    "color": "#007aff",
+    "count": 2
+  },
+  {
+    "id": "oatmealdome",
+    "name": "OatmealDome",
+    "url": "https://altstore.oatmealdome.me",
+    "subtitle": "محاكيات Dolphin/Play!",
+    "color": "#0a84ff",
+    "count": 2
+  },
+  {
+    "id": "arichorn",
+    "name": "Arichornlover",
+    "url": "https://raw.githubusercontent.com/arichornlover/arichornlover.github.io/main/apps.json",
+    "subtitle": "يوتيوب uYouEnhanced",
+    "color": "#ff3b30",
+    "count": 1
+  },
+  {
+    "id": "itorrent",
+    "name": "iTorrent",
+    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
+    "subtitle": "تورنت للآيفون",
+    "color": "#0a84ff",
+    "count": 1
+  },
+  {
+    "id": "esign-hub",
+    "name": "YTLitePlus",
+    "url": "https://raw.githubusercontent.com/YTLitePlus/YTLitePlus-Altstore/main/apps.json",
+    "subtitle": "يوتيوب بلس محدث",
+    "color": "#ff3b30",
+    "count": 1
+  },
+  {
+    "id": "ish-repo",
+    "name": "iSH Linux",
+    "url": "https://raw.githubusercontent.com/RipeStore/repos/main/ish.json",
+    "subtitle": "لينكس على الآيفون",
+    "color": "#98989d",
+    "count": 1
+  }
+]

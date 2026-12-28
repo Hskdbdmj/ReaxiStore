@@ -1,0 +1,25 @@
+{
+  "appVersion": "2.1.0",
+  "uiVersion": 1798487904,
+  "catalogVersion": 1798487904,
+  "updatedAt": "2026-12-28T19:58:24Z",
+  "totalApps": 5781,
+  "totalSources": 28,
+  "categories": {
+    "health": 303,
+    "photo": 202,
+    "live": 347,
+    "tweaked": 721,
+    "vpn": 119,
+    "games": 2028,
+    "modgames": 317,
+    "tools": 1021,
+    "social": 227,
+    "music": 132,
+    "ai": 229,
+    "movies": 135
+  },
+  "appsUrl": "https://raw.githubusercontent.com/Hskdbdmj/ReaxiStore/main/ReaxiStore/apps.json",
+  "uiUrl": "https://raw.githubusercontent.com/Hskdbdmj/ReaxiStore/main/ReaxiStore/index.html",
+  "sourcesUrl": "https://raw.githubusercontent.com/Hskdbdmj/ReaxiStore/main/sources.json"
+}
