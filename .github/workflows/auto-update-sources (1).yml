@@ -1,0 +1,36 @@
+name: Auto-Update Sources & Catalog
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Aggregate all public iOS sources (latest versions)
+        run: python3 scripts/aggregate_sources.py
+
+      - name: Commit updated catalog & manifest if changed
+        run: |
+          if [ -n "$(git status --porcelain ReaxiStore/apps.json ReaxiStore/apps_data.js sources.json manifest.json)" ]; then
+            git config user.name "ReaxiStore Auto-Sync Bot"
+            git config user.email "bot@reaxi-store.local"
+            git add ReaxiStore/apps.json ReaxiStore/apps_data.js sources.json manifest.json
+            git commit -m "chore: auto-update sources & latest app versions [skip ci]"
+            git push
+          else
+            echo "Catalog already up to date."
+          fi
