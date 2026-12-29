@@ -5,7 +5,7 @@
     "url": "https://fastsign.dev/repo.json",
     "subtitle": "مصدر FastSign",
     "color": "#32d74b",
-    "count": 16624
+    "count": 16625
   },
   {
     "id": "apptesters",
@@ -13,7 +13,7 @@
     "url": "https://repository.apptesters.org",
     "subtitle": "مستودع AppTesters",
     "color": "#e84c24",
-    "count": 10914
+    "count": 10916
   },
   {
     "id": "reaxi-official",
@@ -64,19 +64,19 @@
     "count": 38
   },
   {
-    "id": "wuxu-plus",
-    "name": "WuXu Complete Plus",
-    "url": "https://wuxu1.github.io/wuxu-complete-plus.json",
-    "subtitle": "تطبيقات بلس شاملة",
-    "color": "#30d158",
-    "count": 37
-  },
-  {
     "id": "wuxu-complete",
     "name": "WuXu Complete",
     "url": "https://wuxu1.github.io/wuxu-complete.json",
     "subtitle": "مكتبة WuXu الكاملة",
     "color": "#0a84ff",
+    "count": 37
+  },
+  {
+    "id": "wuxu-plus",
+    "name": "WuXu Complete Plus",
+    "url": "https://wuxu1.github.io/wuxu-complete-plus.json",
+    "subtitle": "تطبيقات بلس شاملة",
+    "color": "#30d158",
     "count": 37
   },
   {
@@ -136,14 +136,6 @@
     "count": 7
   },
   {
-    "id": "altstore-official",
-    "name": "AltStore Official",
-    "url": "https://cdn.altstore.io/file/altstore/apps.json",
-    "subtitle": "مصدر AltStore الرسمي",
-    "color": "#007aff",
-    "count": 6
-  },
-  {
     "id": "apps-altstore",
     "name": "AltStore Apps",
     "url": "https://apps.altstore.io",
@@ -157,6 +149,14 @@
     "url": "https://asjrx.github.io/source.json",
     "subtitle": "مصدر Asjrx",
     "color": "#bf5af2",
+    "count": 6
+  },
+  {
+    "id": "altstore-official",
+    "name": "AltStore Official",
+    "url": "https://cdn.altstore.io/file/altstore/apps.json",
+    "subtitle": "مصدر AltStore الرسمي",
+    "color": "#007aff",
     "count": 6
   },
   {
