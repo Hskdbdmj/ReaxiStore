@@ -5,7 +5,7 @@
     "url": "https://fastsign.dev/repo.json",
     "subtitle": "مصدر FastSign",
     "color": "#32d74b",
-    "count": 16607
+    "count": 16616
   },
   {
     "id": "apptesters",
@@ -37,7 +37,7 @@
     "url": "https://appstore.nabzclan.vip/repos/altstore.php",
     "subtitle": "ألعاب وتطبيقات VIP",
     "color": "#5e5ce6",
-    "count": 341
+    "count": 358
   },
   {
     "id": "cypwn",
@@ -64,19 +64,19 @@
     "count": 38
   },
   {
-    "id": "wuxu-complete",
-    "name": "WuXu Complete",
-    "url": "https://wuxu1.github.io/wuxu-complete.json",
-    "subtitle": "مكتبة WuXu الكاملة",
-    "color": "#0a84ff",
-    "count": 37
-  },
-  {
     "id": "wuxu-plus",
     "name": "WuXu Complete Plus",
     "url": "https://wuxu1.github.io/wuxu-complete-plus.json",
     "subtitle": "تطبيقات بلس شاملة",
     "color": "#30d158",
+    "count": 37
+  },
+  {
+    "id": "wuxu-complete",
+    "name": "WuXu Complete",
+    "url": "https://wuxu1.github.io/wuxu-complete.json",
+    "subtitle": "مكتبة WuXu الكاملة",
+    "color": "#0a84ff",
     "count": 37
   },
   {
@@ -192,14 +192,6 @@
     "count": 2
   },
   {
-    "id": "arichorn",
-    "name": "Arichornlover",
-    "url": "https://raw.githubusercontent.com/arichornlover/arichornlover.github.io/main/apps.json",
-    "subtitle": "يوتيوب uYouEnhanced",
-    "color": "#ff3b30",
-    "count": 1
-  },
-  {
     "id": "itorrent",
     "name": "iTorrent",
     "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
@@ -208,10 +200,10 @@
     "count": 1
   },
   {
-    "id": "esign-hub",
-    "name": "YTLitePlus",
-    "url": "https://raw.githubusercontent.com/YTLitePlus/YTLitePlus-Altstore/main/apps.json",
-    "subtitle": "يوتيوب بلس محدث",
+    "id": "arichorn",
+    "name": "Arichornlover",
+    "url": "https://raw.githubusercontent.com/arichornlover/arichornlover.github.io/main/apps.json",
+    "subtitle": "يوتيوب uYouEnhanced",
     "color": "#ff3b30",
     "count": 1
   },
@@ -221,6 +213,14 @@
     "url": "https://raw.githubusercontent.com/RipeStore/repos/main/ish.json",
     "subtitle": "لينكس على الآيفون",
     "color": "#98989d",
+    "count": 1
+  },
+  {
+    "id": "esign-hub",
+    "name": "YTLitePlus",
+    "url": "https://raw.githubusercontent.com/YTLitePlus/YTLitePlus-Altstore/main/apps.json",
+    "subtitle": "يوتيوب بلس محدث",
+    "color": "#ff3b30",
     "count": 1
   }
 ]
