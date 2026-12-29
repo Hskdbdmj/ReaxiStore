@@ -1,9 +1,9 @@
 {
   "appVersion": "2.1.0",
-  "uiVersion": 1798525195,
-  "catalogVersion": 1798525195,
-  "updatedAt": "2026-12-29T06:19:55Z",
-  "totalApps": 5781,
+  "uiVersion": 1798554265,
+  "catalogVersion": 1798554265,
+  "updatedAt": "2026-12-29T14:24:25Z",
+  "totalApps": 5782,
   "totalSources": 28,
   "categories": {
     "health": 610,
@@ -14,7 +14,7 @@
     "games": 1795,
     "modgames": 328,
     "tools": 972,
-    "social": 218,
+    "social": 219,
     "ai": 232,
     "music": 132,
     "movies": 144
