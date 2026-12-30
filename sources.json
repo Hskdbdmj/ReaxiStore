@@ -5,7 +5,7 @@
     "url": "https://fastsign.dev/repo.json",
     "subtitle": "مصدر FastSign",
     "color": "#32d74b",
-    "count": 16581
+    "count": 16579
   },
   {
     "id": "apptesters",
@@ -13,7 +13,7 @@
     "url": "https://repository.apptesters.org",
     "subtitle": "مستودع AppTesters",
     "color": "#e84c24",
-    "count": 10933
+    "count": 10941
   },
   {
     "id": "reaxi-official",
@@ -136,18 +136,18 @@
     "count": 7
   },
   {
-    "id": "altstore-official",
-    "name": "AltStore Official",
-    "url": "https://cdn.altstore.io/file/altstore/apps.json",
-    "subtitle": "مصدر AltStore الرسمي",
-    "color": "#007aff",
-    "count": 6
-  },
-  {
     "id": "apps-altstore",
     "name": "AltStore Apps",
     "url": "https://apps.altstore.io",
     "subtitle": "مستودع AltStore",
+    "color": "#007aff",
+    "count": 6
+  },
+  {
+    "id": "altstore-official",
+    "name": "AltStore Official",
+    "url": "https://cdn.altstore.io/file/altstore/apps.json",
+    "subtitle": "مصدر AltStore الرسمي",
     "color": "#007aff",
     "count": 6
   },
@@ -192,19 +192,19 @@
     "count": 2
   },
   {
-    "id": "itorrent",
-    "name": "iTorrent",
-    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
-    "subtitle": "تورنت للآيفون",
-    "color": "#0a84ff",
-    "count": 1
-  },
-  {
     "id": "arichorn",
     "name": "Arichornlover",
     "url": "https://raw.githubusercontent.com/arichornlover/arichornlover.github.io/main/apps.json",
     "subtitle": "يوتيوب uYouEnhanced",
     "color": "#ff3b30",
+    "count": 1
+  },
+  {
+    "id": "itorrent",
+    "name": "iTorrent",
+    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
+    "subtitle": "تورنت للآيفون",
+    "color": "#0a84ff",
     "count": 1
   },
   {
