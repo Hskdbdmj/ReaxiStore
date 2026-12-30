@@ -5,7 +5,7 @@
     "url": "https://fastsign.dev/repo.json",
     "subtitle": "مصدر FastSign",
     "color": "#32d74b",
-    "count": 16599
+    "count": 16581
   },
   {
     "id": "apptesters",
@@ -13,7 +13,7 @@
     "url": "https://repository.apptesters.org",
     "subtitle": "مستودع AppTesters",
     "color": "#e84c24",
-    "count": 10930
+    "count": 10933
   },
   {
     "id": "reaxi-official",
@@ -136,18 +136,18 @@
     "count": 7
   },
   {
-    "id": "altstore-official",
-    "name": "AltStore Official",
-    "url": "https://cdn.altstore.io/file/altstore/apps.json",
-    "subtitle": "مصدر AltStore الرسمي",
-    "color": "#007aff",
-    "count": 6
-  },
-  {
     "id": "apps-altstore",
     "name": "AltStore Apps",
     "url": "https://apps.altstore.io",
     "subtitle": "مستودع AltStore",
+    "color": "#007aff",
+    "count": 6
+  },
+  {
+    "id": "altstore-official",
+    "name": "AltStore Official",
+    "url": "https://cdn.altstore.io/file/altstore/apps.json",
+    "subtitle": "مصدر AltStore الرسمي",
     "color": "#007aff",
     "count": 6
   },
@@ -208,19 +208,19 @@
     "count": 1
   },
   {
-    "id": "esign-hub",
-    "name": "YTLitePlus",
-    "url": "https://raw.githubusercontent.com/YTLitePlus/YTLitePlus-Altstore/main/apps.json",
-    "subtitle": "يوتيوب بلس محدث",
-    "color": "#ff3b30",
-    "count": 1
-  },
-  {
     "id": "ish-repo",
     "name": "iSH Linux",
     "url": "https://raw.githubusercontent.com/RipeStore/repos/main/ish.json",
     "subtitle": "لينكس على الآيفون",
     "color": "#98989d",
+    "count": 1
+  },
+  {
+    "id": "esign-hub",
+    "name": "YTLitePlus",
+    "url": "https://raw.githubusercontent.com/YTLitePlus/YTLitePlus-Altstore/main/apps.json",
+    "subtitle": "يوتيوب بلس محدث",
+    "color": "#ff3b30",
     "count": 1
   }
 ]
