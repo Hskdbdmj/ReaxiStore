@@ -1,8 +1,8 @@
 {
   "appVersion": "2.1.0",
-  "uiVersion": 1798585136,
-  "catalogVersion": 1798585136,
-  "updatedAt": "2026-12-29T22:58:56Z",
+  "uiVersion": 1798605354,
+  "catalogVersion": 1798605354,
+  "updatedAt": "2026-12-30T04:35:54Z",
   "totalApps": 5794,
   "totalSources": 28,
   "categories": {
@@ -11,8 +11,8 @@
     "live": 367,
     "vpn": 119,
     "tweaked": 655,
-    "games": 1802,
-    "modgames": 329,
+    "games": 1803,
+    "modgames": 328,
     "tools": 971,
     "social": 220,
     "ai": 232,
