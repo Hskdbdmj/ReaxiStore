@@ -5,7 +5,7 @@
     "url": "https://fastsign.dev/repo.json",
     "subtitle": "مصدر FastSign",
     "color": "#32d74b",
-    "count": 16600
+    "count": 16603
   },
   {
     "id": "apptesters",
@@ -13,7 +13,7 @@
     "url": "https://repository.apptesters.org",
     "subtitle": "مستودع AppTesters",
     "color": "#e84c24",
-    "count": 10955
+    "count": 10956
   },
   {
     "id": "reaxi-official",
@@ -64,19 +64,19 @@
     "count": 38
   },
   {
-    "id": "wuxu-complete",
-    "name": "WuXu Complete",
-    "url": "https://wuxu1.github.io/wuxu-complete.json",
-    "subtitle": "مكتبة WuXu الكاملة",
-    "color": "#0a84ff",
-    "count": 37
-  },
-  {
     "id": "wuxu-plus",
     "name": "WuXu Complete Plus",
     "url": "https://wuxu1.github.io/wuxu-complete-plus.json",
     "subtitle": "تطبيقات بلس شاملة",
     "color": "#30d158",
+    "count": 37
+  },
+  {
+    "id": "wuxu-complete",
+    "name": "WuXu Complete",
+    "url": "https://wuxu1.github.io/wuxu-complete.json",
+    "subtitle": "مكتبة WuXu الكاملة",
+    "color": "#0a84ff",
     "count": 37
   },
   {
@@ -200,6 +200,14 @@
     "count": 1
   },
   {
+    "id": "itorrent",
+    "name": "iTorrent",
+    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
+    "subtitle": "تورنت للآيفون",
+    "color": "#0a84ff",
+    "count": 1
+  },
+  {
     "id": "ish-repo",
     "name": "iSH Linux",
     "url": "https://raw.githubusercontent.com/RipeStore/repos/main/ish.json",
@@ -213,14 +221,6 @@
     "url": "https://raw.githubusercontent.com/YTLitePlus/YTLitePlus-Altstore/main/apps.json",
     "subtitle": "يوتيوب بلس محدث",
     "color": "#ff3b30",
-    "count": 1
-  },
-  {
-    "id": "itorrent",
-    "name": "iTorrent",
-    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
-    "subtitle": "تورنت للآيفون",
-    "color": "#0a84ff",
     "count": 1
   }
 ]
