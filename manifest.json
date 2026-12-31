@@ -1,9 +1,9 @@
 {
   "appVersion": "2.1.0",
-  "uiVersion": 1798724820,
-  "catalogVersion": 1798724820,
-  "updatedAt": "2026-12-31T13:47:00Z",
-  "totalApps": 5803,
+  "uiVersion": 1798725627,
+  "catalogVersion": 1798725627,
+  "updatedAt": "2026-12-31T14:00:27Z",
+  "totalApps": 5804,
   "totalSources": 28,
   "categories": {
     "health": 610,
@@ -17,7 +17,7 @@
     "social": 220,
     "ai": 232,
     "music": 133,
-    "movies": 144
+    "movies": 145
   },
   "appsUrl": "https://raw.githubusercontent.com/Hskdbdmj/ReaxiStore/main/ReaxiStore/apps.json",
   "uiUrl": "https://raw.githubusercontent.com/Hskdbdmj/ReaxiStore/main/ReaxiStore/index.html",
