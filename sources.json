@@ -5,7 +5,7 @@
     "url": "https://fastsign.dev/repo.json",
     "subtitle": "مصدر FastSign",
     "color": "#32d74b",
-    "count": 16603
+    "count": 16604
   },
   {
     "id": "apptesters",
@@ -200,11 +200,11 @@
     "count": 1
   },
   {
-    "id": "itorrent",
-    "name": "iTorrent",
-    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
-    "subtitle": "تورنت للآيفون",
-    "color": "#0a84ff",
+    "id": "esign-hub",
+    "name": "YTLitePlus",
+    "url": "https://raw.githubusercontent.com/YTLitePlus/YTLitePlus-Altstore/main/apps.json",
+    "subtitle": "يوتيوب بلس محدث",
+    "color": "#ff3b30",
     "count": 1
   },
   {
@@ -216,11 +216,11 @@
     "count": 1
   },
   {
-    "id": "esign-hub",
-    "name": "YTLitePlus",
-    "url": "https://raw.githubusercontent.com/YTLitePlus/YTLitePlus-Altstore/main/apps.json",
-    "subtitle": "يوتيوب بلس محدث",
-    "color": "#ff3b30",
+    "id": "itorrent",
+    "name": "iTorrent",
+    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
+    "subtitle": "تورنت للآيفون",
+    "color": "#0a84ff",
     "count": 1
   }
 ]
