@@ -5,7 +5,7 @@
     "url": "https://fastsign.dev/repo.json",
     "subtitle": "مصدر FastSign",
     "color": "#32d74b",
-    "count": 16612
+    "count": 16613
   },
   {
     "id": "apptesters",
@@ -13,7 +13,7 @@
     "url": "https://repository.apptesters.org",
     "subtitle": "مستودع AppTesters",
     "color": "#e84c24",
-    "count": 10958
+    "count": 10960
   },
   {
     "id": "reaxi-official",
@@ -30,6 +30,14 @@
     "subtitle": "مكتبة TrollStore الضخمة",
     "color": "#ff9f0a",
     "count": 623
+  },
+  {
+    "id": "nabzclan",
+    "name": "NabzClan",
+    "url": "https://appstore.nabzclan.vip/repos/altstore.php",
+    "subtitle": "ألعاب وتطبيقات VIP",
+    "color": "#5e5ce6",
+    "count": 358
   },
   {
     "id": "cypwn",
@@ -192,11 +200,11 @@
     "count": 1
   },
   {
-    "id": "ish-repo",
-    "name": "iSH Linux",
-    "url": "https://raw.githubusercontent.com/RipeStore/repos/main/ish.json",
-    "subtitle": "لينكس على الآيفون",
-    "color": "#98989d",
+    "id": "itorrent",
+    "name": "iTorrent",
+    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
+    "subtitle": "تورنت للآيفون",
+    "color": "#0a84ff",
     "count": 1
   },
   {
@@ -208,11 +216,11 @@
     "count": 1
   },
   {
-    "id": "itorrent",
-    "name": "iTorrent",
-    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
-    "subtitle": "تورنت للآيفون",
-    "color": "#0a84ff",
+    "id": "ish-repo",
+    "name": "iSH Linux",
+    "url": "https://raw.githubusercontent.com/RipeStore/repos/main/ish.json",
+    "subtitle": "لينكس على الآيفون",
+    "color": "#98989d",
     "count": 1
   }
 ]
