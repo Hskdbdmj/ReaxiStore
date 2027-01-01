@@ -5,7 +5,7 @@
     "url": "https://fastsign.dev/repo.json",
     "subtitle": "مصدر FastSign",
     "color": "#32d74b",
-    "count": 16604
+    "count": 16609
   },
   {
     "id": "apptesters",
@@ -13,7 +13,7 @@
     "url": "https://repository.apptesters.org",
     "subtitle": "مستودع AppTesters",
     "color": "#e84c24",
-    "count": 10956
+    "count": 10958
   },
   {
     "id": "reaxi-official",
@@ -45,7 +45,7 @@
     "url": "https://ipa.cypwn.xyz/cypwn.json",
     "subtitle": "تطبيقات وألعاب معدلة",
     "color": "#ff375f",
-    "count": 210
+    "count": 209
   },
   {
     "id": "cypwn-ts",
@@ -200,6 +200,14 @@
     "count": 1
   },
   {
+    "id": "itorrent",
+    "name": "iTorrent",
+    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
+    "subtitle": "تورنت للآيفون",
+    "color": "#0a84ff",
+    "count": 1
+  },
+  {
     "id": "esign-hub",
     "name": "YTLitePlus",
     "url": "https://raw.githubusercontent.com/YTLitePlus/YTLitePlus-Altstore/main/apps.json",
@@ -213,14 +221,6 @@
     "url": "https://raw.githubusercontent.com/RipeStore/repos/main/ish.json",
     "subtitle": "لينكس على الآيفون",
     "color": "#98989d",
-    "count": 1
-  },
-  {
-    "id": "itorrent",
-    "name": "iTorrent",
-    "url": "https://xitrix.github.io/iTorrent/AltStoreEU.json",
-    "subtitle": "تورنت للآيفون",
-    "color": "#0a84ff",
     "count": 1
   }
 ]
