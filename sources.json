@@ -5,7 +5,7 @@
     "url": "https://fastsign.dev/repo.json",
     "subtitle": "مصدر FastSign",
     "color": "#32d74b",
-    "count": 16613
+    "count": 16622
   },
   {
     "id": "apptesters",
@@ -13,7 +13,7 @@
     "url": "https://repository.apptesters.org",
     "subtitle": "مستودع AppTesters",
     "color": "#e84c24",
-    "count": 10960
+    "count": 10962
   },
   {
     "id": "reaxi-official",
@@ -45,7 +45,7 @@
     "url": "https://ipa.cypwn.xyz/cypwn.json",
     "subtitle": "تطبيقات وألعاب معدلة",
     "color": "#ff375f",
-    "count": 210
+    "count": 209
   },
   {
     "id": "cypwn-ts",
@@ -64,19 +64,19 @@
     "count": 38
   },
   {
-    "id": "wuxu-complete",
-    "name": "WuXu Complete",
-    "url": "https://wuxu1.github.io/wuxu-complete.json",
-    "subtitle": "مكتبة WuXu الكاملة",
-    "color": "#0a84ff",
-    "count": 37
-  },
-  {
     "id": "wuxu-plus",
     "name": "WuXu Complete Plus",
     "url": "https://wuxu1.github.io/wuxu-complete-plus.json",
     "subtitle": "تطبيقات بلس شاملة",
     "color": "#30d158",
+    "count": 37
+  },
+  {
+    "id": "wuxu-complete",
+    "name": "WuXu Complete",
+    "url": "https://wuxu1.github.io/wuxu-complete.json",
+    "subtitle": "مكتبة WuXu الكاملة",
+    "color": "#0a84ff",
     "count": 37
   },
   {
@@ -136,14 +136,6 @@
     "count": 7
   },
   {
-    "id": "asjrx",
-    "name": "Asjrx Source",
-    "url": "https://asjrx.github.io/source.json",
-    "subtitle": "مصدر Asjrx",
-    "color": "#bf5af2",
-    "count": 6
-  },
-  {
     "id": "altstore-official",
     "name": "AltStore Official",
     "url": "https://cdn.altstore.io/file/altstore/apps.json",
@@ -157,6 +149,14 @@
     "url": "https://apps.altstore.io",
     "subtitle": "مستودع AltStore",
     "color": "#007aff",
+    "count": 6
+  },
+  {
+    "id": "asjrx",
+    "name": "Asjrx Source",
+    "url": "https://asjrx.github.io/source.json",
+    "subtitle": "مصدر Asjrx",
+    "color": "#bf5af2",
     "count": 6
   },
   {
@@ -208,19 +208,19 @@
     "count": 1
   },
   {
-    "id": "ish-repo",
-    "name": "iSH Linux",
-    "url": "https://raw.githubusercontent.com/RipeStore/repos/main/ish.json",
-    "subtitle": "لينكس على الآيفون",
-    "color": "#98989d",
-    "count": 1
-  },
-  {
     "id": "esign-hub",
     "name": "YTLitePlus",
     "url": "https://raw.githubusercontent.com/YTLitePlus/YTLitePlus-Altstore/main/apps.json",
     "subtitle": "يوتيوب بلس محدث",
     "color": "#ff3b30",
+    "count": 1
+  },
+  {
+    "id": "ish-repo",
+    "name": "iSH Linux",
+    "url": "https://raw.githubusercontent.com/RipeStore/repos/main/ish.json",
+    "subtitle": "لينكس على الآيفون",
+    "color": "#98989d",
     "count": 1
   }
 ]
